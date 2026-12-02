@@ -16,464 +16,482 @@
   <meta name="twitter:image" content="https://zainiphpdev.github.io/assets/img/share.jpg">
   <link rel="icon" href="../favicon.png" type="image/png">
   <script>
-    (function () {
-      var d = document.documentElement, t = 'light';
+    (function () { var d = document.documentElement, t = 'light';
       try { t = localStorage.getItem('theme') || 'light'; } catch (e) {}
-      d.setAttribute('data-theme', t);
-    })();
+      d.setAttribute('data-theme', t); }());
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261126">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Automation page specifics, built on the portfolio tokens */
-    .ag { width: 100%; height: auto; display: block; }
-    .ag__node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; transition: fill 500ms var(--ease), stroke 500ms var(--ease); }
-    .ag__node.is-key rect { stroke: var(--accent); }
-    .ag__node text { fill: var(--text); font: 500 15px var(--font); transition: fill 500ms var(--ease); }
-    .ag__node .ag__kind { fill: var(--muted); font: 500 11px var(--mono); letter-spacing: .04em; }
-    .ag__wire { fill: none; stroke: var(--line-strong); stroke-width: 1.5; opacity: .6; }
-    .ag__flow { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 9; }
-    .ag__pkt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
-    .ag__node { opacity: 0; transform: translateY(10px); transform-box: fill-box; transform-origin: center; }
-    .is-in .ag__node { animation: agpop 700ms var(--ease) both; }
-    .is-in .ag__node:nth-child(1){animation-delay:.05s}.is-in .ag__node:nth-child(2){animation-delay:.15s}
-    .is-in .ag__node:nth-child(3){animation-delay:.25s}.is-in .ag__node:nth-child(4){animation-delay:.35s}
-    .is-in .ag__node:nth-child(5){animation-delay:.45s}.is-in .ag__node:nth-child(6){animation-delay:.55s}
-    @keyframes agpop { from { opacity:0; transform: translateY(10px) } to { opacity:1; transform:none } }
-    .ag__flow { stroke-dashoffset: 0; animation: agdash 1s linear infinite; }
-    @keyframes agdash { to { stroke-dashoffset: -28 } }
+  :root, [data-theme="light"]{
+    --bg:#F5F4F0; --surface:#FFFFFF; --surface-2:#EEECE6; --line:#DEDBD3; --line-strong:#C4C0B6;
+    --text:#161614; --muted:#66645D; --accent:#A95A24; --accent-2:#C77A3E; --on-accent:#FFFFFF;
+    --nav:rgba(255,255,255,.72); --ok:#2F8F57; color-scheme:light;
+  }
+  [data-theme="dark"]{
+    --bg:#121110; --surface:#1C1B1A; --surface-2:#242322; --line:#302E2C; --line-strong:#49453F;
+    --text:#EDEBE6; --muted:#9A978F; --accent:#D4884A; --accent-2:#E6A063; --on-accent:#161410;
+    --nav:rgba(26,24,22,.7); --ok:#4CC17E; color-scheme:dark;
+  }
+  :root{
+    --font:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+    --e:cubic-bezier(.22,1,.36,1);
+    --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+    --r:12px;--r2:16px;--r3:24px;--rf:999px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;overflow-x:clip}
+  html.theme-anim body, html.theme-anim body *{transition:background-color .5s var(--e),border-color .5s var(--e),color .5s var(--e)!important}
+  h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decoration:none}
+  img,canvas,svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+  .mono{font-family:var(--mono)}.muted{color:var(--muted)}
+  .ey{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .ey::before{content:"";width:26px;height:2px;background:var(--accent)}
+  .h2{font-size:clamp(32px,5vw,56px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
+  .sub{color:var(--muted);max-width:60ch;margin-top:18px;font-size:clamp(16px,1.4vw,19px)}
+  .sec{padding:clamp(80px,11vw,150px) 0;position:relative}
 
-    /* capability services: count badge + glow spotlight */
-    .cap__n { font-family: var(--mono); color: var(--accent); }
-    .service { --mx: 50%; --my: 0%; }
-    .service::after { content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none;
-      background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%);
-      transition: opacity 400ms var(--ease); }
-    @media (hover:hover){ .service:hover::after { opacity: 1; } }
+  /* nav */
+  .nav{position:fixed;inset:16px 0 auto;z-index:60;display:flex;justify-content:center;pointer-events:none}
+  .nav__bar{pointer-events:auto;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 18px;border-radius:var(--rf);
+    background:var(--nav);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    transform:translateY(-200%);transition:transform .8s var(--e)}
+  .is-ready .nav__bar{transform:none}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+  .brand .ring{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--rf);border:1px solid var(--line);background:var(--surface-2);font:600 13px var(--font)}
+  .nav__links{display:flex;gap:4px}
+  .nav__links a{padding:8px 12px;border-radius:var(--rf);color:var(--muted);font-size:14px;font-weight:500;transition:color .3s,background .3s}
+  .nav__links a:hover{color:var(--text);background:var(--surface-2)}
+  .tbtn{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--rf);border:1px solid var(--line);transition:border-color .3s}
+  .tbtn:hover{border-color:var(--line-strong)}
+  .tbtn svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .6s var(--e),opacity .3s}
+  .tbtn__sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+  [data-theme="dark"] .tbtn__moon{opacity:0;transform:rotate(90deg) scale(.4)}
+  [data-theme="dark"] .tbtn__sun{opacity:1;transform:none}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:var(--rf);overflow:hidden;isolation:isolate;transition:transform .5s var(--e),color .4s var(--e)}
+  .btn__fill{position:absolute;left:50%;top:100%;z-index:-1;width:150%;aspect-ratio:1;border-radius:50%;background:var(--accent);transform:translate(-50%,0);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+  .btn.is-fill .btn__fill{transform:translate(-50%,-62%)}
+  .btn.is-fill{color:var(--on-accent)}
+  .btn--ink{background:var(--text);color:var(--bg)}
+  .btn--line{border:1px solid var(--line-strong)}
+  .btn:active{transform:scale(.97)}
+  .btn__wa{width:18px;height:18px;fill:currentColor;position:relative;z-index:1}
+  .btn span{position:relative;z-index:1}
 
-    /* process pipeline */
-    .pipe { position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-3xl); padding: var(--s-500) var(--s-400); overflow: clip; }
-    .pipe__row { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: var(--s-200); z-index: 1; }
-    .pipe__wires { position: absolute; inset: var(--s-500) var(--s-400); width: auto; height: auto; pointer-events: none; z-index: 0; }
-    .pipe__wires path { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .is-in .pipe__wires path { animation: draw 900ms var(--ease) forwards; }
-    .is-in .pipe__wires path:nth-child(2){animation-delay:.25s}.is-in .pipe__wires path:nth-child(3){animation-delay:.5s}
-    .is-in .pipe__wires path:nth-child(4){animation-delay:.75s}.is-in .pipe__wires path:nth-child(5){animation-delay:1s}
-    @keyframes draw { to { stroke-dashoffset: 0 } }
-    .pnode { display: grid; gap: var(--s-50); justify-items: center; text-align: center; padding: var(--s-200) var(--s-75);
-      border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--bg);
-      transition: border-color 400ms var(--ease), transform 500ms var(--ease), box-shadow 400ms var(--ease); }
-    .pnode .k { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: color 400ms var(--ease); }
-    .pnode .v { font-weight: 500; }
-    .pnode.on { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 22%, transparent); }
-    .pnode.on .k { color: var(--accent); }
-    .pipe__log { margin-top: var(--s-400); font-family: var(--mono); font-size: 14px; color: var(--muted); min-height: 24px; }
-    .pipe__log b { color: var(--accent); }
-    .pipe__cap { display: flex; flex-wrap: wrap; gap: var(--s-75); margin-top: var(--s-300); }
-    .pipe__cap span { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: var(--r-full); padding: var(--s-50) var(--s-100); }
-    @media (max-width:760px){ .pipe__row{ grid-template-columns: repeat(2,1fr); } .pipe__wires{ display:none } }
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip}
+  .hero__gl{position:absolute;inset:0;z-index:0}
+  .hero__fade{position:absolute;inset:auto 0 0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg))}
+  .hero .wrap{position:relative;z-index:2;width:min(1200px,100% - 48px)}
+  .hero__status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-bottom:26px;font-family:var(--mono)}
+  .hero__status .d{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .hero h1{font-size:clamp(48px,8.4vw,112px);font-weight:600;line-height:.96;letter-spacing:-.045em;max-width:16ch}
+  .hero h1 .ln{display:block;overflow:clip}
+  .hero h1 .ln > span{display:block}
+  .hero h1 .ac{color:var(--accent)}
+  .hero__sub{max-width:52ch;color:var(--muted);font-size:clamp(16px,1.5vw,20px);margin-top:28px}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .hero__scroll{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .hero__scroll i{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:scrolly 1.8s var(--e) infinite}
+  @keyframes scrolly{0%{transform:scaleY(0);transform-origin:top}40%{transform:scaleY(1);transform-origin:top}60%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-    /* case cards */
-    .cases { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s-300); }
-    .case { display: flex; flex-direction: column; gap: var(--s-100); padding: var(--s-400); }
-    .case__tag { color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
-    .case__built { margin-top: auto; padding-top: var(--s-200); border-top: 1px solid var(--line); color: var(--muted); display: grid; gap: var(--s-50); }
-    .case__built b { color: var(--text); font-weight: 500; }
-    @media (max-width:900px){ .cases{ grid-template-columns: 1fr; } }
+  /* marquee */
+  .mq{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .mq__row{display:inline-flex;white-space:nowrap;will-change:transform}
+  .mq__row span{font-family:var(--mono);font-size:15px;color:var(--muted);padding:0 24px;display:inline-flex;align-items:center;gap:24px}
+  .mq__row span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6}
 
-    .lead-copy { max-width: 620px; color: var(--muted); }
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s7)}
+  .stat{position:relative;padding-top:var(--s2);border-top:1px solid var(--line)}
+  .stat dd{font-size:clamp(40px,5.5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}
+  .stat dt{color:var(--muted);font-family:var(--mono);font-size:13px;letter-spacing:.04em;margin-top:10px}
+
+  /* pinned workflow */
+  .build{position:relative}
+  .build__pin{height:100svh;display:grid;align-content:center;overflow:clip}
+  .build__head{position:absolute;top:clamp(80px,12vh,130px);left:0;right:0}
+  .stage{position:relative;width:min(1000px,100% - 48px);margin-inline:auto;aspect-ratio:16/9;max-height:62svh}
+  .stage__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .stage__svg path{fill:none;stroke:var(--line-strong);stroke-width:2}
+  .stage__svg path.flow{stroke:var(--accent);stroke-width:2.5}
+  .wnode{position:absolute;display:grid;gap:4px;justify-items:center;text-align:center;
+    min-width:116px;padding:14px 16px;border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);
+    box-shadow:0 20px 50px color-mix(in srgb,var(--text) 10%,transparent)}
+  .wnode .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .wnode .v{font-weight:600;font-size:15px}
+  .wnode.key{border-color:var(--accent)}
+  .wnode .glow{position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 2px var(--accent),0 10px 40px color-mix(in srgb,var(--accent) 35%,transparent);opacity:0}
+  .pkt{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);transform:translate(-50%,-50%);opacity:0;z-index:3}
+  .build__log{position:absolute;left:50%;bottom:clamp(40px,8vh,90px);transform:translateX(-50%);font-family:var(--mono);font-size:14px;color:var(--muted);text-align:center;width:90%}
+  .build__log b{color:var(--accent)}
+
+  /* capability cards */
+  .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:var(--s6)}
+  .cap{position:relative;padding:26px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden;
+    transform-style:preserve-3d;transition:border-color .4s var(--e)}
+  .cap::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%)}
+  .cap:hover{border-color:var(--line-strong)}.cap:hover::before{opacity:1}
+  .cap .n{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .cap .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--line);margin-bottom:18px}
+  .cap .ic svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.7}
+  .cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+  .cap p{color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* cases horizontal */
+  .cases{position:relative;overflow:clip}
+  .cases__track{display:flex;gap:24px;will-change:transform;padding-left:max(24px,calc((100vw - 1200px)/2 + 24px))}
+  .case{flex:0 0 min(440px,82vw);display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface)}
+  .case__tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .case h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .case p{color:var(--muted);font-size:15px;line-height:1.55}
+  .case__built{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .case__built b{color:var(--text);font-weight:500}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line);max-width:860px;margin-inline:auto}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:19px;font-weight:500;transition:color .3s}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:var(--accent)}
+  .faq summary i{position:relative;flex:none;width:16px;height:16px;margin-top:5px}
+  .faq summary i::before,.faq summary i::after{content:"";position:absolute;inset:7px 0 auto;height:2px;background:currentColor;transition:transform .4s var(--e)}
+  .faq summary i::after{transform:rotate(90deg)}
+  .faq details[open] summary i::after{transform:rotate(0)}
+  .faq p{color:var(--muted);padding:0 40px 24px 0;max-width:70ch}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact h2{max-width:18ch;margin:14px auto 0}
+  .contact .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+  .foot{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .foot a:hover{color:var(--accent)}
+
+  /* reveal base (GSAP enhances; this is the no-JS/initial state) */
+  .rv{opacity:0;transform:translateY(30px)}
+  .no-gsap .rv{opacity:1;transform:none}
+  .no-gsap .wnode{transform:translate(-50%,-50%)}
+
+  @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.caps{grid-template-columns:repeat(2,1fr)}.nav__links{display:none}}
+  @media (max-width:880px){.cases{overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .cases__track{padding-left:24px;padding-right:24px}.case{scroll-snap-align:start}}
+  @media (max-width:640px){.wrap{width:min(1200px,100% - 32px)}.caps{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+    .build__pin{height:auto;padding:120px 0 60px}.stage{aspect-ratio:3/4;max-height:none;height:500px}
+    .wnode{min-width:84px;padding:10px 8px}.wnode .v{font-size:13px;line-height:1.1}.wnode .k{font-size:9px}}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero__gl{display:none}}
   </style>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Syed Zain Ul Abedin","jobTitle":"AI & Automation Engineer","url":"https://zainiphpdev.github.io/automation/","knowsAbout":["n8n","AI agents","workflow automation","CRM automation","RAG"]}
-  </script>
 </head>
-<body>
-  <a class="skip-link button-sm" href="#main">Skip to content</a>
-
-  <header class="nav" data-nav>
+<body class="no-gsap">
+  <header class="nav">
     <div class="nav__bar">
-      <a class="nav__brand title-3" href="https://zainiphpdev.github.io/" aria-label="Back to portfolio">
-        <svg class="nav__ring" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="14" class="nav__ring-track"/>
-          <text x="16" y="21" text-anchor="middle">Z</text>
-        </svg>
-        <span>Zain</span>
-      </a>
+      <a class="brand" href="https://zainiphpdev.github.io/" aria-label="Back to portfolio"><span class="ring">Z</span><span>Zain</span></a>
       <nav class="nav__links" aria-label="Main">
-        <a class="nav__link title-4" href="#build"><span class="roll"><span>What I build</span><span aria-hidden="true">What I build</span></span></a>
-        <a class="nav__link title-4" href="#process"><span class="roll"><span>Process</span><span aria-hidden="true">Process</span></span></a>
-        <a class="nav__link title-4" href="#cases"><span class="roll"><span>Systems</span><span aria-hidden="true">Systems</span></span></a>
-        <a class="nav__link title-4" href="#faq"><span class="roll"><span>FAQ</span><span aria-hidden="true">FAQ</span></span></a>
+        <a href="#build">Build</a><a href="#work">Systems</a><a href="#cases">Cases</a><a href="#faq">FAQ</a>
       </nav>
-      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
-        <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <button class="tbtn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="tbtn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="tbtn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       </button>
-      <a class="btn btn--sm btn--ink has-fill" href="https://zainiphpdev.github.io/" data-fill>
-        <span class="fill" aria-hidden="true"></span><span class="btn__label button-sm">Portfolio</span>
-      </a>
+      <a class="btn btn--ink" href="https://zainiphpdev.github.io/" data-fill><span class="btn__fill"></span><span>Portfolio</span></a>
     </div>
   </header>
 
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top">
-      <div class="container">
-        <div class="hero__grid">
-          <div>
-            <p class="hero__status title-4"><span class="hero__dot"></span><span>100+ workflows built, 37 running live</span></p>
-            <h1 class="hero__title">
-              <span class="line reveal">Systems that</span>
-              <span class="line reveal" style="--i:1; color: var(--accent)">run themselves.</span>
-            </h1>
-            <p class="hero__sub body-3 reveal" style="--i:2">Over 100 workflows built in n8n that capture leads, qualify them with AI, then follow up across email, SMS and voice. The busywork runs on its own, day and night, with no one pressing a button.</p>
-            <div class="hero__actions reveal" style="--i:3">
-              <a class="btn btn--ink has-fill" href="#build" data-fill>
-                <span class="fill" aria-hidden="true"></span><span class="btn__label button-md">See what I build</span>
-              </a>
-              <a class="btn btn--line has-fill" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill>
-                <span class="fill" aria-hidden="true"></span>
-                <svg class="btn__wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-                <span class="btn__label button-md">WhatsApp</span>
-              </a>
-            </div>
-            <p class="hero__meta caption-1"><span>n8n</span><span>AI agents</span><span>CRM automation</span><span>Voice AI</span></p>
-          </div>
-
-          <!-- animated node graph -->
-          <div class="flow reveal" style="--i:1">
-            <div class="flow__head">
-              <span class="title-4">Lead pipeline</span>
-              <span class="flow__status caption-1"><span class="flow__live"></span>Running</span>
-            </div>
-            <div class="flow__stage">
-              <svg class="ag" viewBox="0 0 440 360" role="img" aria-label="Automation node graph: form and CRM feed an AI agent that sends email, SMS and voice">
-                <defs>
-                  <path id="aw1" class="ag__wire" d="M96 70 C180 70 180 180 236 180" pathLength="1"/>
-                  <path id="aw2" class="ag__wire" d="M96 290 C180 290 180 180 236 180" pathLength="1"/>
-                  <path id="aw3" class="ag__wire" d="M324 180 C372 180 372 70 404 70" pathLength="1" transform="translate(-60,0)"/>
-                </defs>
-                <!-- wires -->
-                <use href="#aw1"/><use href="#aw2"/>
-                <path class="ag__wire" d="M312 180 C352 180 352 74 392 74" pathLength="1"/>
-                <path class="ag__wire" d="M312 180 L392 180" pathLength="1"/>
-                <path class="ag__wire" d="M312 180 C352 180 352 286 392 286" pathLength="1"/>
-                <!-- animated flow overlay -->
-                <path class="ag__flow" d="M96 70 C180 70 180 180 236 180"/>
-                <path class="ag__flow" d="M96 290 C180 290 180 180 236 180"/>
-                <path class="ag__flow" d="M312 180 C352 180 352 74 392 74"/>
-                <path class="ag__flow" d="M312 180 L392 180"/>
-                <path class="ag__flow" d="M312 180 C352 180 352 286 392 286"/>
-                <!-- packets -->
-                <circle class="ag__pkt" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#aw1"/></animateMotion></circle>
-                <circle class="ag__pkt" r="5"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite"><mpath href="#aw2"/></animateMotion></circle>
-                <!-- nodes -->
-                <g class="ag__node"><rect x="24" y="48" width="72" height="44" rx="11"/><text class="ag__kind" x="60" y="66" text-anchor="middle">IN</text><text x="60" y="84" text-anchor="middle">Form</text></g>
-                <g class="ag__node"><rect x="24" y="268" width="72" height="44" rx="11"/><text class="ag__kind" x="60" y="286" text-anchor="middle">DATA</text><text x="60" y="304" text-anchor="middle">CRM</text></g>
-                <g class="ag__node is-key"><rect x="236" y="150" width="76" height="60" rx="13"/><text class="ag__kind" x="274" y="172" text-anchor="middle" fill="var(--accent)">AGENT</text><text x="274" y="192" text-anchor="middle">AI</text></g>
-                <g class="ag__node"><rect x="368" y="52" width="60" height="44" rx="11"/><text x="398" y="79" text-anchor="middle">Email</text></g>
-                <g class="ag__node"><rect x="368" y="158" width="60" height="44" rx="11"/><text x="398" y="185" text-anchor="middle">SMS</text></g>
-                <g class="ag__node"><rect x="368" y="264" width="60" height="44" rx="11"/><text x="398" y="291" text-anchor="middle">Voice</text></g>
-              </svg>
-            </div>
-            <ul class="flow__log" data-flowlog>
-              <li><span class="flow__time">now</span><span>Lead captured, stored in the CRM</span></li>
-            </ul>
-          </div>
+      <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+      <div class="hero__fade"></div>
+      <div class="wrap">
+        <p class="hero__status"><span class="d"></span>100+ workflows built, 37 running live</p>
+        <h1>
+          <span class="ln"><span class="w">Systems</span></span>
+          <span class="ln"><span class="w">that run</span></span>
+          <span class="ln"><span class="w ac">themselves.</span></span>
+        </h1>
+        <p class="hero__sub">Over 100 workflows built in n8n that capture leads, qualify them with AI, then follow up across email, SMS and voice. The busywork runs on its own, with no one pressing a button.</p>
+        <div class="hero__cta">
+          <a class="btn btn--ink" href="#build" data-fill><span class="btn__fill"></span><span>See it run</span></a>
+          <a class="btn btn--line" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill><span class="btn__fill"></span><svg class="btn__wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>WhatsApp</span></a>
         </div>
+      </div>
+      <div class="hero__scroll"><span>Scroll</span><i></i></div>
+    </section>
 
+    <!-- MARQUEE -->
+    <div class="mq" aria-hidden="true"><div class="mq__row" id="mq">
+      <span>n8n</span><span>OpenAI GPT-4o</span><span>Gemini 2.5</span><span>Cohere</span><span>SuiteCRM</span><span>Gmail</span><span>Google Sheets</span><span>Vapi Voice AI</span><span>SMS</span><span>Meta Ads</span><span>Webhooks</span><span>RAG</span>
+    </div></div>
+
+    <!-- STATS -->
+    <section class="sec" style="padding-bottom:0" id="work">
+      <div class="wrap">
+        <p class="ey rv">By the numbers</p>
+        <h2 class="h2 rv" style="margin-top:14px">Not a demo. A running system.</h2>
         <dl class="stats">
-          <div class="stat reveal"><dd class="heading-4"><span data-count="100">0</span>+</dd><dt class="caption-1">Workflows built</dt></div>
-          <div class="stat reveal" style="--i:1"><dd class="heading-4"><span data-count="37">0</span></dd><dt class="caption-1">Running live</dt></div>
-          <div class="stat reveal" style="--i:2"><dd class="heading-4"><span data-count="8">0</span></dd><dt class="caption-1">System types</dt></div>
-          <div class="stat reveal" style="--i:3"><dd class="heading-4"><span data-count="15">0</span>+</dd><dt class="caption-1">Integrations wired</dt></div>
+          <div class="stat rv"><dd data-count="100" data-suffix="+">0</dd><dt>Workflows built</dt></div>
+          <div class="stat rv"><dd data-count="37">0</dd><dt>Running live</dt></div>
+          <div class="stat rv"><dd data-count="8">0</dd><dt>System types</dt></div>
+          <div class="stat rv"><dd data-count="15" data-suffix="+">0</dd><dt>Integrations wired</dt></div>
         </dl>
       </div>
     </section>
 
-    <!-- TAPES / integrations -->
-    <div class="tapes" data-tapes aria-hidden="true">
-      <div class="tape tape--back">
-        <div class="tape__track">
-          <span>SuiteCRM</span><span>Gmail</span><span>Google Sheets</span><span>Webhooks</span><span>REST APIs</span><span>Meta Ads</span><span>Twilio</span><span>SuiteCRM</span><span>Gmail</span><span>Google Sheets</span><span>Webhooks</span><span>REST APIs</span><span>Meta Ads</span><span>Twilio</span>
+    <!-- PINNED BUILD -->
+    <section class="build" id="build">
+      <div class="build__pin">
+        <div class="build__head wrap">
+          <p class="ey">One real system</p>
+          <h2 class="h2" style="margin-top:12px">Watch it build, then run.</h2>
         </div>
-      </div>
-      <div class="tape tape--front">
-        <div class="tape__track">
-          <span>n8n</span><span>OpenAI GPT-4o</span><span>Gemini 2.5</span><span>Cohere reranking</span><span>Vapi Voice AI</span><span>RAG</span><span>n8n</span><span>OpenAI GPT-4o</span><span>Gemini 2.5</span><span>Cohere reranking</span><span>Vapi Voice AI</span><span>RAG</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- WHAT I BUILD -->
-    <section class="section" id="build">
-      <div class="container">
-        <div class="section__head">
-          <p class="label caption-1" data-split>What I build</p>
-          <h2 class="section__title">Eight kinds of systems, wired end to end.</h2>
-          <p class="section__sub body-3">Every one is a real workflow running in n8n, not a demo. Counts are how many of each I have shipped.</p>
-        </div>
-        <div class="services">
-          <article class="service reveal has-fill" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">AI lead engagement</span><span class="cap__n caption-1">31</span></div>
-            <h3 class="heading-5">Capture, then chase on autopilot</h3>
-            <p class="service__text body-6">A lead comes in and gets nurtured across email, SMS and voice at set intervals until it converts or closes. No one has to remember to follow up.</p>
-            <p class="service__proof caption-1">Timed sequences at 2h, 24h, 48h</p>
-          </article>
-          <article class="service reveal has-fill" style="--i:1" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">CRM automation</span><span class="cap__n caption-1">10</span></div>
-            <h3 class="heading-5">A CRM that keeps itself tidy</h3>
-            <p class="service__text body-6">Leads pulled and pushed, routed by status, applicant records synced, duplicates handled. The data stays clean without manual entry.</p>
-            <p class="service__proof caption-1">SuiteCRM, status routers, module sync</p>
-          </article>
-          <article class="service reveal has-fill" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">RAG chatbots</span><span class="cap__n caption-1">9</span></div>
-            <h3 class="heading-5">Assistants that know your docs</h3>
-            <p class="service__text body-6">Knowledge base chatbots grounded in your own content, using GPT and Gemini with Cohere reranking so answers are accurate, not guessed.</p>
-            <p class="service__proof caption-1">Vector search, reranking, grounded replies</p>
-          </article>
-          <article class="service reveal has-fill" style="--i:1" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">AI email agents</span><span class="cap__n caption-1">9</span></div>
-            <h3 class="heading-5">An inbox that reads and replies</h3>
-            <p class="service__text body-6">Agents that read incoming replies, work out the intent, then answer or route the thread. Reply listeners catch every response.</p>
-            <p class="service__proof caption-1">Intent detection, auto draft, routing</p>
-          </article>
-          <article class="service reveal has-fill" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">Voice AI calling</span><span class="cap__n caption-1">8</span></div>
-            <h3 class="heading-5">AI that picks up the phone</h3>
-            <p class="service__text body-6">Voice agents that call leads, hold the conversation, log the outcome and book the next step. Rolling dialers and post call handlers included.</p>
-            <p class="service__proof caption-1">Vapi, post call handlers, callbacks</p>
-          </article>
-          <article class="service reveal has-fill" style="--i:1" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">Form to response</span><span class="cap__n caption-1">10</span></div>
-            <h3 class="heading-5">A form fill that answers itself</h3>
-            <p class="service__text body-6">A submit lands in the CRM and fires an instant, personalised reply before the lead has a chance to cool off.</p>
-            <p class="service__proof caption-1">Capture, store, respond in one pass</p>
-          </article>
-          <article class="service reveal has-fill" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">SMS systems</span><span class="cap__n caption-1">3</span></div>
-            <h3 class="heading-5">Reach them where they read</h3>
-            <p class="service__text body-6">Text sequences timed to land at the right moment, for the audiences that answer a phone faster than an inbox.</p>
-            <p class="service__proof caption-1">Timed sends, status aware</p>
-          </article>
-          <article class="service reveal has-fill" style="--i:1" data-fill>
-            <span class="fill" aria-hidden="true"></span>
-            <div class="service__top"><span class="service__kind caption-1">Meta Ads lead flows</span><span class="cap__n caption-1">4</span></div>
-            <h3 class="heading-5">Ad leads into the pipeline</h3>
-            <p class="service__text body-6">Lead form ads flow straight into the system, no manual export, so a new lead is in follow up within seconds of filling the ad.</p>
-            <p class="service__proof caption-1">Instant handoff, no dashboards</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS PIPELINE -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section__head">
-          <p class="label caption-1" data-split>One real system</p>
-          <h2 class="section__title">From a form fill to a booked call.</h2>
-          <p class="section__sub body-3">The lead engine I build most: every stage runs on its own, and it stops the moment a human replies.</p>
-        </div>
-        <div class="pipe reveal" data-pipe>
-          <svg class="pipe__wires" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M83 20 H250" pathLength="1"/><path d="M250 20 H417" pathLength="1"/><path d="M417 20 H583" pathLength="1"/><path d="M583 20 H750" pathLength="1"/><path d="M750 20 H917" pathLength="1"/>
+        <div class="stage" id="stage">
+          <svg class="stage__svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <path id="p0" d="M160,150 C320,150 320,280 480,280" pathLength="1"/>
+            <path id="p1" d="M160,410 C320,410 320,280 480,280" pathLength="1"/>
+            <path id="p2" d="M560,280 C700,280 700,150 840,150" pathLength="1"/>
+            <path id="p3" d="M560,280 L840,280" pathLength="1"/>
+            <path id="p4" d="M560,280 C700,280 700,410 840,410" pathLength="1"/>
           </svg>
-          <div class="pipe__row">
-            <div class="pnode" data-i="0"><span class="k">Capture</span><span class="v title-4">Form in</span></div>
-            <div class="pnode" data-i="1"><span class="k">Store</span><span class="v title-4">CRM</span></div>
-            <div class="pnode" data-i="2"><span class="k">Qualify</span><span class="v title-4">AI agent</span></div>
-            <div class="pnode" data-i="3"><span class="k">Nurture</span><span class="v title-4">Email · SMS · Voice</span></div>
-            <div class="pnode" data-i="4"><span class="k">Listen</span><span class="v title-4">Reply detected</span></div>
-            <div class="pnode" data-i="5"><span class="k">Convert</span><span class="v title-4">Call booked</span></div>
-          </div>
-          <p class="pipe__log" data-pipelog>Lead captured from a landing page form</p>
-          <div class="pipe__cap">
-            <span>Stored first, before any send</span><span>Timed at 2h, 24h, 48h</span><span>Every step logged</span><span>Stops the moment they reply</span>
-          </div>
+          <div class="wnode" data-n="0" style="left:16%;top:27%"><span class="k">Capture</span><span class="v">Form</span><span class="glow"></span></div>
+          <div class="wnode" data-n="1" style="left:16%;top:73%"><span class="k">Store</span><span class="v">CRM</span><span class="glow"></span></div>
+          <div class="wnode key" data-n="2" style="left:52%;top:50%"><span class="k">Qualify</span><span class="v">AI agent</span><span class="glow"></span></div>
+          <div class="wnode" data-n="3" style="left:86%;top:27%"><span class="k">Nurture</span><span class="v">Email</span><span class="glow"></span></div>
+          <div class="wnode" data-n="4" style="left:86%;top:50%"><span class="k">Nurture</span><span class="v">SMS</span><span class="glow"></span></div>
+          <div class="wnode" data-n="5" style="left:86%;top:73%"><span class="k">Convert</span><span class="v">Voice · Booked</span><span class="glow"></span></div>
+          <div class="pkt" id="pkt"></div>
+        </div>
+        <p class="build__log" id="blog">Scroll to run the pipeline</p>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="sec">
+      <div class="wrap">
+        <p class="ey rv">What I build</p>
+        <h2 class="h2 rv" style="margin-top:14px">Eight kinds of systems.</h2>
+        <div class="caps">
+          <article class="cap rv"><span class="n">31</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg></div><h3>AI lead engagement</h3><p>Capture a lead, then chase it across email, SMS and voice at set intervals, hands off.</p></article>
+          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div><h3>CRM automation</h3><p>SuiteCRM pulled, pushed and routed by status. Records sync themselves, duplicates handled.</p></article>
+          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 019 9c0 4-3 7-9 9-6-2-9-5-9-9a9 9 0 019-9z"/><circle cx="12" cy="11" r="3"/></svg></div><h3>RAG chatbots</h3><p>Assistants grounded in your docs with GPT, Gemini and Cohere reranking. Accurate, not guessed.</p></article>
+          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>AI email agents</h3><p>Agents that read replies, work out intent, then answer or route straight from the inbox.</p></article>
+          <article class="cap rv"><span class="n">8</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.6 3 .6 3 .1 4.1L8 9.6a16 16 0 006 6l1.2-1.1c1-.5 1-.5 4.1.1A2 2 0 0122 16.9z"/></svg></div><h3>Voice AI calling</h3><p>Voice agents that call, hold the conversation, log the outcome and book the next step.</p></article>
+          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div><h3>Form to response</h3><p>A submit lands in the CRM and fires an instant, personalised reply before the lead cools.</p></article>
+          <article class="cap rv"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>SMS systems</h3><p>Text sequences timed to land at the right moment, for audiences that answer a phone first.</p></article>
+          <article class="cap rv"><span class="n">4</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Meta Ads lead flows</h3><p>Lead form ads flow straight into the pipeline, no export, no lead left in a dashboard.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- CASES -->
-    <section class="section" id="cases">
-      <div class="container">
-        <div class="section__head">
-          <p class="label caption-1" data-split>Systems I have built</p>
-          <h2 class="section__title">Real builds, named by what they do.</h2>
-          <p class="section__sub body-3">Client names kept private. Each one is a live system, described by how it works.</p>
-        </div>
-        <div class="cases">
-          <article class="card case reveal">
-            <span class="case__tag">Lead engine</span>
-            <h3 class="heading-5">Multi channel follow up</h3>
-            <p class="body-6 muted">A consultancy's leads land in the CRM, get scored by an AI agent, then move through staged email, SMS and voice follow ups. The sequence pauses itself the moment someone replies and hands over to a person.</p>
-            <div class="case__built caption-1">
-              <span><b>Built:</b> form capture, CRM, staged follow ups, reply listener</span>
-              <span><b>Scale:</b> 31 follow up flows across lead types</span>
-            </div>
-          </article>
-          <article class="card case reveal" style="--i:1">
-            <span class="case__tag">AI inbox</span>
-            <h3 class="heading-5">Email agent + knowledge base</h3>
-            <p class="body-6 muted">An agent reads inbound email, understands intent and either answers from a grounded knowledge base or routes the thread. Built on GPT and Gemini with Cohere reranking so replies stay accurate.</p>
-            <div class="case__built caption-1">
-              <span><b>Built:</b> reply listener, RAG knowledge base, auto routing</span>
-              <span><b>Stack:</b> GPT-4o, Gemini 2.5, Cohere</span>
-            </div>
-          </article>
-          <article class="card case reveal" style="--i:2">
-            <span class="case__tag">Voice AI</span>
-            <h3 class="heading-5">AI caller and booker</h3>
-            <p class="body-6 muted">A voice agent calls new leads, holds a real conversation, records the outcome back to the CRM and books a callback. A rolling dialer works the list and a post call handler files every result.</p>
-            <div class="case__built caption-1">
-              <span><b>Built:</b> dialer, call handler, CRM write back, booking</span>
-              <span><b>Stack:</b> Vapi, SuiteCRM, webhooks</span>
-            </div>
-          </article>
-        </div>
+    <!-- CASES horizontal -->
+    <section class="sec cases" id="cases">
+      <div class="wrap" style="margin-bottom:var(--s5)">
+        <p class="ey rv">Systems I have built</p>
+        <h2 class="h2 rv" style="margin-top:14px">Real builds, named by what they do.</h2>
+        <p class="sub rv">Client names kept private. Drag or scroll across.</p>
+      </div>
+      <div class="cases__track" id="casetrack">
+        <article class="case"><span class="case__tag">Lead engine</span><h3>Multi channel follow up</h3><p>Leads land in the CRM, get scored by an AI agent, then move through staged email, SMS and voice follow ups. It pauses the moment someone replies and hands over to a person.</p><div class="case__built"><span><b>Built</b> form capture · CRM · staged follow ups · reply listener</span><span><b>Scale</b> 31 follow up flows</span></div></article>
+        <article class="case"><span class="case__tag">AI inbox</span><h3>Email agent + knowledge base</h3><p>An agent reads inbound email, understands intent and either answers from a grounded knowledge base or routes the thread. Built on GPT and Gemini with Cohere reranking.</p><div class="case__built"><span><b>Built</b> reply listener · RAG knowledge base · routing</span><span><b>Stack</b> GPT-4o · Gemini 2.5 · Cohere</span></div></article>
+        <article class="case"><span class="case__tag">Voice AI</span><h3>AI caller and booker</h3><p>A voice agent calls new leads, holds a real conversation, writes the outcome back to the CRM and books a callback. A rolling dialer works the list; a post call handler files every result.</p><div class="case__built"><span><b>Built</b> dialer · call handler · CRM write back · booking</span><span><b>Stack</b> Vapi · SuiteCRM · webhooks</span></div></article>
+        <article class="case"><span class="case__tag">Ingest</span><h3>Ad + form intake</h3><p>Meta lead ads and site forms flow straight into the pipeline, deduped and routed, so a new lead is in follow up within seconds of filling the form.</p><div class="case__built"><span><b>Built</b> Meta Ads intake · form capture · dedupe · routing</span><span><b>Scale</b> 10 form flows · 4 ad flows</span></div></article>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="container narrow" style="margin-inline:auto">
-        <div class="section__head">
-          <p class="label caption-1" data-split>Good questions</p>
-          <h2 class="section__title">Before you ask.</h2>
-        </div>
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <p class="ey rv" style="text-align:center;justify-content:center;display:flex">Good questions</p>
+        <h2 class="h2 rv" style="text-align:center;margin:14px 0 var(--s5)">Before you ask.</h2>
         <div class="faq">
-          <details class="faq__item"><summary class="title-2">Why automation and not just a script or a cron job?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-6 muted">A script breaks silently and no one notices. These systems store every lead first, retry failed steps, log each attempt and show you exactly where something stopped. You get the result and a trail, not a black box.</div></details>
-          <details class="faq__item"><summary class="title-2">What happens when a step fails?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-6 muted">The lead is already saved before any send runs, so nothing is lost. Failed deliveries retry with backoff, and the exact reason is logged on the record. Quiet failure is the thing these are built to prevent.</div></details>
-          <details class="faq__item"><summary class="title-2">Will this replace my team?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-6 muted">No. Automation does the chasing and the admin. The moment a lead actually replies, it stops and hands over to a person. Your team spends time on real conversations, not on remembering to follow up.</div></details>
-          <details class="faq__item"><summary class="title-2">Can you work with the tools I already use?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-6 muted">Most likely yes. If a tool has an API or a webhook, it can be wired in. I have already connected CRMs, Gmail, Sheets, Stripe style checkouts, WhatsApp, SMS, voice and the major AI models.</div></details>
+          <details class="rv"><summary>Why automation and not just a script or a cron job?<i></i></summary><p>A script breaks silently. These systems store every lead first, retry failed steps, log each attempt and show exactly where something stopped. You get the result and a trail, not a black box.</p></details>
+          <details class="rv"><summary>What happens when a step fails?<i></i></summary><p>The lead is saved before any send runs, so nothing is lost. Failed deliveries retry with backoff and the exact reason is logged on the record. Quiet failure is the thing these are built to prevent.</p></details>
+          <details class="rv"><summary>Will this replace my team?<i></i></summary><p>No. Automation does the chasing and the admin. The moment a lead replies, it stops and hands over to a person. Your team spends time on real conversations.</p></details>
+          <details class="rv"><summary>Can you work with the tools I already use?<i></i></summary><p>Most likely yes. If a tool has an API or a webhook it can be wired in. I have already connected CRMs, Gmail, Sheets, checkouts, WhatsApp, SMS, voice and the major AI models.</p></details>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact__inner">
-          <p class="label caption-1" data-split>Rabta karein</p>
-          <h2 class="contact__title">Have a process that should run itself?</h2>
-          <p class="lead-copy body-3">Tell me the repetitive part of your work. If it has a trigger and a set of steps, it can probably run without you.</p>
-          <div class="contact__actions">
-            <a class="btn btn--lg btn--ink has-fill" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill>
-              <span class="fill" aria-hidden="true"></span>
-              <svg class="btn__wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-              <span class="btn__label button-md">Message me on WhatsApp</span>
-            </a>
-            <a class="btn btn--lg btn--line has-fill" href="https://zainiphpdev.github.io/" data-fill>
-              <span class="fill" aria-hidden="true"></span><span class="btn__label button-md">See full portfolio</span>
-            </a>
-          </div>
+    <section class="sec contact">
+      <div class="wrap">
+        <p class="ey rv" style="justify-content:center;display:inline-flex">Rabta karein</p>
+        <h2 class="h2 rv">Have a process that should run itself?</h2>
+        <div class="btns rv">
+          <a class="btn btn--ink" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill><span class="btn__fill"></span><svg class="btn__wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>Message me on WhatsApp</span></a>
+          <a class="btn btn--line" href="https://zainiphpdev.github.io/" data-fill><span class="btn__fill"></span><span>See full portfolio</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner caption-1">
-        <span class="muted">Syed Zain Ul Abedin, AI &amp; automation</span>
-        <a class="u-link" href="https://zainiphpdev.github.io/">zainiphpdev.github.io</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="foot"><div class="wrap"><span>Syed Zain Ul Abedin, AI &amp; automation</span><a href="https://zainiphpdev.github.io/">zainiphpdev.github.io</a></div></footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
   (function(){
     var root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+    function cvar(n){return getComputedStyle(root).getPropertyValue(n).trim();}
 
     /* theme */
     var meta=$('meta[name="theme-color"]');
     function syncTheme(){var dark=root.getAttribute('data-theme')==='dark';
-      $$('.theme-btn').forEach(function(b){b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')});
-      if(meta)meta.setAttribute('content',dark?'#181818':'#F5F4F0');}
+      if(meta)meta.setAttribute('content',dark?'#121110':'#F5F4F0');
+      if(window.__setGLColors)window.__setGLColors();}
     syncTheme();
-    $$('[data-theme-toggle]').forEach(function(btn){btn.addEventListener('click',function(){
+    $$('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){
       var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-      root.classList.add('theme-anim'); root.setAttribute('data-theme',next);
+      root.classList.add('theme-anim');root.setAttribute('data-theme',next);
       try{localStorage.setItem('theme',next)}catch(e){} syncTheme();
       setTimeout(function(){root.classList.remove('theme-anim')},600);
     })});
 
-    /* button fill rise */
+    /* button fill */
     $$('[data-fill]').forEach(function(el){
-      el.addEventListener('pointerenter',function(){el.classList.add('is-filled');el.classList.remove('is-leaving')});
-      el.addEventListener('pointerleave',function(){el.classList.remove('is-filled');el.classList.add('is-leaving');
-        setTimeout(function(){el.classList.remove('is-leaving')},700)});
+      el.addEventListener('pointerenter',function(){el.classList.add('is-fill')});
+      el.addEventListener('pointerleave',function(){el.classList.remove('is-fill')});
     });
 
-    /* service spotlight */
-    $$('.service').forEach(function(s){s.addEventListener('pointermove',function(e){
-      var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');
+    root.classList.add('is-ready');
+    var hasGSAP=!!window.gsap;
+    if(hasGSAP){document.body.classList.remove('no-gsap');}
+
+    /* Lenis smooth scroll */
+    var lenis=null;
+    if(window.Lenis && !reduced){
+      lenis=new Lenis({duration:1.1,smoothWheel:true});
+      if(hasGSAP){lenis.on('scroll',function(){ScrollTrigger.update()});gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
+      else{function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}
+    }
+    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');if(id.length<2)return;var t=$(id);if(!t)return;e.preventDefault();
+      if(lenis)lenis.scrollTo(t,{offset:-20});else t.scrollIntoView({behavior:'smooth'});
     })});
 
-    /* reveal + split */
-    $$('[data-split]').forEach(function(el){
-      var text=el.textContent.trim(); el.setAttribute('aria-label',text); el.classList.add('mask');
-      el.innerHTML='<span class="split-word"><span>'+text+'</span></span>';
+    /* ---------- three.js particle node network ---------- */
+    (function(){
+      var canvas=$('#gl'); if(!canvas||!window.THREE||reduced) return;
+      var hero=$('.hero');
+      var renderer,scene,camera,points,lines,pktMesh,raf2,mouse={x:0,y:0},tmouse={x:0,y:0};
+      try{ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true}); }catch(e){ return; }
+      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      scene=new THREE.Scene();
+      camera=new THREE.PerspectiveCamera(60,1,.1,100); camera.position.z=26;
+      var N=90, R=22, pos=new Float32Array(N*3), vel=[];
+      for(var i=0;i<N;i++){var x=(Math.random()-.5)*R*1.7,y=(Math.random()-.5)*R,z=(Math.random()-.5)*10;
+        pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;vel.push({x:(Math.random()-.5)*.01,y:(Math.random()-.5)*.01,z:(Math.random()-.5)*.006});}
+      var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      var pMat=new THREE.PointsMaterial({size:.34,transparent:true,opacity:.9}); points=new THREE.Points(pg,pMat); scene.add(points);
+      var lgeo=new THREE.BufferGeometry(); var lpos=new Float32Array(N*N*3); lgeo.setAttribute('position',new THREE.BufferAttribute(lpos,3));
+      var lMat=new THREE.LineBasicMaterial({transparent:true,opacity:.22}); lines=new THREE.LineSegments(lgeo,lMat); scene.add(lines);
+      var pk=new THREE.SphereGeometry(.32,10,10); var pkMat=new THREE.MeshBasicMaterial(); pktMesh=new THREE.Mesh(pk,pkMat); scene.add(pktMesh);
+      var edges=[];
+      window.__setGLColors=function(){ var ac=new THREE.Color(cvar('--accent')); var ln=new THREE.Color(cvar('--line-strong'));
+        pMat.color=ac; lMat.color=ln; pkMat.color=ac; };
+      window.__setGLColors();
+      function size(){var r=hero.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
+      size(); addEventListener('resize',size);
+      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tmouse.x=((e.clientX-r.left)/r.width-.5)*2;tmouse.y=((e.clientY-r.top)/r.height-.5)*2;});
+      var pkEdge=0,pkT=0;
+      function pick(){ var tries=0; while(tries++<30){var a=(Math.random()*N)|0,b=(Math.random()*N)|0;if(a===b)continue;
+        var dx=pos[a*3]-pos[b*3],dy=pos[a*3+1]-pos[b*3+1],dz=pos[a*3+2]-pos[b*3+2];if(dx*dx+dy*dy+dz*dz<40){return[a,b];}} return[0,1]; }
+      var curEdge=pick();
+      function frame(){
+        for(var i=0;i<N;i++){pos[i*3]+=vel[i].x;pos[i*3+1]+=vel[i].y;pos[i*3+2]+=vel[i].z;
+          if(pos[i*3]>R*.95||pos[i*3]<-R*.95)vel[i].x*=-1; if(pos[i*3+1]>R*.6||pos[i*3+1]<-R*.6)vel[i].y*=-1; if(pos[i*3+2]>6||pos[i*3+2]<-6)vel[i].z*=-1;}
+        pg.attributes.position.needsUpdate=true;
+        var k=0; for(var a=0;a<N;a++){for(var b=a+1;b<N;b++){var dx=pos[a*3]-pos[b*3],dy=pos[a*3+1]-pos[b*3+1],dz=pos[a*3+2]-pos[b*3+2];
+          var d2=dx*dx+dy*dy+dz*dz; if(d2<26){lpos[k++]=pos[a*3];lpos[k++]=pos[a*3+1];lpos[k++]=pos[a*3+2];lpos[k++]=pos[b*3];lpos[k++]=pos[b*3+1];lpos[k++]=pos[b*3+2];}}}
+        for(var z=k;z<lpos.length;z++)lpos[z]=0; lgeo.setDrawRange(0,k/3); lgeo.attributes.position.needsUpdate=true;
+        pkT+=.02; if(pkT>=1){pkT=0;curEdge=pick();}
+        var ea=curEdge[0],eb=curEdge[1],tt=pkT;
+        pktMesh.position.set(pos[ea*3]+(pos[eb*3]-pos[ea*3])*tt,pos[ea*3+1]+(pos[eb*3+1]-pos[ea*3+1])*tt,pos[ea*3+2]+(pos[eb*3+2]-pos[ea*3+2])*tt);
+        mouse.x+=(tmouse.x-mouse.x)*.05;mouse.y+=(tmouse.y-mouse.y)*.05;
+        points.rotation.y=lines.rotation.y=mouse.x*.3; points.rotation.x=lines.rotation.x=mouse.y*.2;
+        pktMesh.rotation.copy(points.rotation);
+        camera.position.x=mouse.x*3; camera.position.y=-mouse.y*2; camera.lookAt(0,0,0);
+        renderer.render(scene,camera); raf2=requestAnimationFrame(frame);
+      }
+      frame();
+      new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){if(!raf2)frame();} else {cancelAnimationFrame(raf2);raf2=null;} })}).observe(hero);
+    })();
+
+    if(!hasGSAP){ $$('[data-count]').forEach(function(d){d.textContent=d.dataset.count+(d.dataset.suffix||'');}); return; }
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* hero headline reveal */
+    gsap.set('.hero h1 .w',{yPercent:110});
+    gsap.to('.hero h1 .w',{yPercent:0,duration:1.1,ease:'power4.out',stagger:.09,delay:.15});
+    gsap.from('.hero__status,.hero__sub,.hero__cta',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
+
+    /* generic reveals */
+    $$('.rv').forEach(function(el){
+      gsap.to(el,{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}});
     });
-    var rIO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('is-in');rIO.unobserve(e.target)})},{rootMargin:'0px 0px -8% 0px',threshold:.1});
-    $$('.reveal, .stat, [data-split], [data-pipe], .flow').forEach(function(el){rIO.observe(el)});
 
     /* count up */
-    var cIO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cIO.unobserve(e.target);
-      var el=e.target,to=+el.dataset.count; if(reduced){el.textContent=to;return;}
-      var st=performance.now(),dur=1400;
-      function s(n){var p=Math.min((n-st)/dur,1),k=1-Math.pow(1-p,3);el.textContent=Math.round(to*k);if(p<1)requestAnimationFrame(s)}
-      requestAnimationFrame(s);
-    })},{threshold:.5});
-    $$('[data-count]').forEach(function(el){cIO.observe(el)});
-
-    /* tapes play on view */
-    var tapes=$('[data-tapes]');
-    if(tapes)new IntersectionObserver(function(es){es.forEach(function(e){tapes.classList.toggle('is-playing',e.isIntersecting)})}).observe(tapes);
-
-    /* hero flow log cycle */
-    var hlog=$('[data-flowlog]');
-    if(hlog&&!reduced){
-      var lines=[['now','Lead captured, stored in the CRM'],['+0.2s','AI agent scores the intent'],['2h','Email follow up sent'],['24h','SMS nudge sent'],['48h','Voice agent calls the lead'],['reply','Reply detected, sequence paused']];
-      var li=0;
-      setInterval(function(){li=(li+1)%lines.length;
-        var el=document.createElement('li');el.innerHTML='<span class="flow__time">'+lines[li][0]+'</span><span>'+lines[li][1]+'</span>';
-        hlog.prepend(el); while(hlog.children.length>3)hlog.lastChild.remove();
-      },2200);
-    }
-
-    /* pipeline sequence */
-    var pipe=$('[data-pipe]');
-    if(pipe){
-      var pnodes=$$('.pnode',pipe), plog=$('[data-pipelog]',pipe);
-      var plines=['Lead captured from a landing page form','Record created and stored in the CRM','AI agent reads the lead and scores intent','Follow ups sent at <b>2h</b>, <b>24h</b>, <b>48h</b>','Reply detected, sequence paused','<b>Call booked</b> and handed to a person'];
-      var pi=0,started=false;
-      function pstep(){
-        pnodes.forEach(function(n,x){n.classList.toggle('on',x<=pi)});
-        plog.innerHTML=plines[pi]; pi++;
-        if(pi>pnodes.length){pi=0;pnodes.forEach(function(n){n.classList.remove('on')});setTimeout(pstep,900);return;}
-        setTimeout(pstep,1300);
-      }
-      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;
-        if(reduced){pnodes.forEach(function(n){n.classList.add('on')});plog.innerHTML=plines[plines.length-1];return;} pstep();
-      }})},{threshold:.3}).observe(pipe);
-    }
-
-    /* ready: lift nav + fire hero reveals */
-    requestAnimationFrame(function(){root.classList.add('is-ready');
-      $$('.hero .reveal').forEach(function(el){el.classList.add('is-in')});
+    $$('[data-count]').forEach(function(d){var to=+d.dataset.count,sfx=d.dataset.suffix||'';
+      var o={v:0}; ScrollTrigger.create({trigger:d,start:'top 88%',once:true,onEnter:function(){
+        gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:function(){d.textContent=Math.round(o.v)+sfx;}});}});
     });
+
+    /* marquee loop */
+    var mq=$('#mq'); if(mq){ mq.innerHTML+=mq.innerHTML; var w=mq.scrollWidth/2;
+      gsap.to(mq,{x:-w,duration:28,ease:'none',repeat:-1,modifiers:{x:function(x){return (parseFloat(x)%w)+'px';}}}); }
+
+    /* magnetic + tilt cards */
+    $$('.cap').forEach(function(c){
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
+        gsap.to(c,{rotateY:(px-.5)*10,rotateX:(.5-py)*10,duration:.5,ease:'power2.out',transformPerspective:700});});
+      c.addEventListener('pointerleave',function(){gsap.to(c,{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'});});
+    });
+
+    /* PINNED BUILD timeline */
+    var stage=$('#stage');
+    if(stage && innerWidth>640){
+      var paths=['#p0','#p1','#p2','#p3','#p4'].map(function(s){return $(s)});
+      paths.forEach(function(p){var L=1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+      gsap.set('.wnode',{xPercent:-50,yPercent:-50,scale:0,opacity:0}); gsap.set('.wnode .glow',{opacity:0});
+      var pkt=$('#pkt'), blog=$('#blog');
+      gsap.set(pkt,{left:'16%',top:'27%',opacity:0});
+      function logline(t){blog.innerHTML=t;}
+      var tl=gsap.timeline({scrollTrigger:{trigger:'.build',start:'top top',end:'+=2600',scrub:.6,pin:'.build__pin',anticipatePin:1}});
+      tl.to('.wnode[data-n="0"],.wnode[data-n="1"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',stagger:.2,onStart:function(){logline('Lead captured, stored in the CRM')}})
+        .to('#p0,#p1',{strokeDashoffset:0,duration:1,ease:'none'},'>-.2')
+        .to('.wnode[data-n="2"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',onStart:function(){logline('AI agent scores the intent')}})
+        .to('.wnode[data-n="2"] .glow',{opacity:1,duration:.5},'<')
+        .to('#p2,#p3,#p4',{strokeDashoffset:0,duration:1,ease:'none'})
+        .to('.wnode[data-n="3"],.wnode[data-n="4"],.wnode[data-n="5"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',stagger:.15,onStart:function(){logline('Follow ups sent at <b>2h</b>, <b>24h</b>, <b>48h</b>')}})
+        // run a packet through the flow (plugin-free, percent based)
+        .to(pkt,{opacity:1,duration:.2,onStart:function(){logline('Lead flows into the agent')}})
+        .to(pkt,{left:'52%',top:'50%',duration:1,ease:'none'})
+        .to(pkt,{left:'86%',top:'27%',duration:1,ease:'none',onStart:function(){logline('Email sent, then SMS, then a call')}})
+        .to('.wnode[data-n="5"] .glow',{opacity:1,duration:.5,onStart:function(){logline('<b>Reply detected. Call booked.</b>')}})
+        .to(pkt,{opacity:0,duration:.3});
+    } else {
+      gsap.set('.wnode',{xPercent:-50,yPercent:-50,scale:1,opacity:1}); $('#blog').textContent='Form to CRM to AI to follow ups to booked.';
+    }
+
+    /* CASES horizontal scroll */
+    var track=$('#casetrack');
+    if(track && innerWidth>880){
+      var dist=track.scrollWidth-innerWidth+48;
+      gsap.to(track,{x:-dist,ease:'none',scrollTrigger:{trigger:'.cases',start:'top top',end:'+='+dist,scrub:.5,pin:true,anticipatePin:1}});
+    }
+
+    ScrollTrigger.refresh();
   })();
   </script>
 </body>
