@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.className='fonts-loading';(function(){function r(){document.documentElement.className='fonts-ready';}if(document.fonts&&document.fonts.ready){document.fonts.ready.then(r);}setTimeout(r,1400);})();</script>
   <title>RivetForm, a free WordPress form plugin by Syed Zain Ul Abedin</title>
-  <meta name="description" content="RivetForm is a free WordPress form builder built solo from scratch: a drag and drop builder, a lead inbox with duplicate detection, webhooks, WhatsApp alerts, Stripe payments and a measured 10 KB footprint.">
+  <meta name="description" content="RivetForm is a free WordPress form builder I wrote from scratch, with a drag and drop builder, a lead inbox with duplicate detection, webhooks, WhatsApp alerts, Stripe payments and about 10 KB of CSS and JS.">
   <meta name="theme-color" content="#111111">
   <link rel="canonical" href="https://zainiphpdev.github.io/rivetform/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RivetForm, a free WordPress form plugin">
-  <meta property="og:description" content="A WordPress form builder that behaves like a lead inbox. Built solo from scratch by Syed Zain Ul Abedin.">
+  <meta property="og:description" content="A free WordPress form builder with a lead inbox, written from scratch by Syed Zain Ul Abedin.">
   <meta property="og:url" content="https://zainiphpdev.github.io/rivetform/">
   <meta property="og:image" content="https://zainiphpdev.github.io/rivetform/img/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,8 +57,8 @@
           <p class="eyebrow reveal"><span>Free WordPress plugin</span><span class="eyebrow__r">Coming soon to WordPress.org</span></p>
           <div class="hero__copy">
             <h1 class="hero__mark reveal">R<span class="mark__i mark__i--xl">ı</span>vetForm</h1>
-            <p class="hero__tag reveal">Nothing slips through<span class="red">.</span></p>
-            <p class="hero__sub reveal">A free WordPress form builder I built solo from scratch, as a ground up alternative to Contact Form 7 and Gravity Forms. It is a form plugin with a lead inbox built in.</p>
+            <p class="hero__tag reveal">Free form builder for WordPress<span class="red">.</span></p>
+            <p class="hero__sub reveal">I wrote it from scratch as an alternative to Contact Form 7 and Gravity Forms. Every submission also lands in a lead inbox.</p>
             <div class="hero__cta reveal">
               <a class="btn btn--red" href="#builder">See the builder</a>
               <a class="btn btn--ghost" href="#features">What it does</a>
@@ -101,7 +101,7 @@
     <section class="section lead" id="why">
       <div class="wrap">
         <p class="label reveal">The difference</p>
-        <h2 class="h2 reveal">Most form plugins send an email and forget the lead. RivetForm keeps it.</h2>
+        <h2 class="h2 reveal">Most form plugins only send an email. RivetForm also stores every entry as a lead.</h2>
         <div class="lead__grid">
           <article class="lead__item reveal">
             <span class="lead__num">01</span>
@@ -126,7 +126,7 @@
     <section class="section shot" id="builder">
       <div class="wrap">
         <p class="label reveal">The builder</p>
-        <h2 class="h2 reveal">Drag fields in, watch the form build live.</h2>
+        <h2 class="h2 reveal">A drag and drop builder with a live preview.</h2>
         <p class="shot__sub reveal">17 field types, from plain text to phone with a country picker, address with autocomplete, file upload, and a quiz field that doubles as a spam check. Conditional logic shows or hides fields, and it is enforced on the server too, so a hidden field cannot be faked through.</p>
         <figure class="frame reveal">
           <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -138,15 +138,15 @@
     <!-- FEATURES -->
     <section class="section features" id="features">
       <div class="wrap">
-        <p class="label reveal">Everything, included free</p>
-        <h2 class="h2 reveal">One plugin, the whole pipeline.</h2>
+        <p class="label reveal">Features</p>
+        <h2 class="h2 reveal">Everything here is free.</h2>
         <div class="bento">
           <article class="cell cell--wide reveal">
             <h3>Lead inbox</h3>
             <p>Every submission gets a stage (New, Contacted, Qualified, Won, Lost), an owner, a follow up date with an email reminder, and an activity history. Filter by stage, owner or follow ups due.</p>
           </article>
           <article class="cell reveal">
-            <h3>Stored first, always</h3>
+            <h3>Saved before anything is sent</h3>
             <p>Each submission is saved to its own database table before any email or webhook runs. If a notification fails, the entry is still there with the exact reason.</p>
           </article>
           <article class="cell reveal">
@@ -192,8 +192,8 @@
     <!-- GALLERY -->
     <section class="section gallery" id="screens">
       <div class="wrap">
-        <p class="label reveal">Real screens</p>
-        <h2 class="h2 reveal">From the running plugin.</h2>
+        <p class="label reveal">Screenshots</p>
+        <h2 class="h2 reveal">Taken from the running plugin.</h2>
         <div class="gallery__grid">
           <figure class="frame reveal">
             <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -208,14 +208,14 @@
           <figure class="frame frame--span reveal">
             <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
             <img src="img/lead.jpg" alt="One lead's detail view with stage, owner, follow up date, delivery status and every answer" width="1440" height="900" loading="lazy">
-            <figcaption>One lead, start to finish</figcaption>
+            <figcaption>One lead's full history</figcaption>
           </figure>
         </div>
         <div class="showcase">
           <div class="showcase__copy reveal">
             <p class="label">The visitor side</p>
-            <h3>A form, as a visitor actually sees it.</h3>
-            <p>No heavy theme, no jQuery, no layout shift. The same form the builder produced, rendered on the default WordPress theme, errors landing under the exact field they belong to.</p>
+            <h3>What a visitor sees.</h3>
+            <p>The form the builder produced, shown on the default WordPress theme. It loads without jQuery or layout shift, and errors appear under the field they belong to.</p>
           </div>
           <figure class="frame frame--tall reveal">
             <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -228,8 +228,8 @@
     <!-- PERFORMANCE -->
     <section class="section perf" id="speed">
       <div class="wrap">
-        <p class="label label--light reveal">Measured, not estimated</p>
-        <h2 class="h2 h2--light reveal">Fast is a feature.</h2>
+        <p class="label label--light reveal">Performance</p>
+        <h2 class="h2 h2--light reveal">Measured on a real install.</h2>
         <div class="perf__grid">
           <div class="perf__stat reveal"><span class="perf__num">~<span class="count" data-count="10">0</span> KB</span><span class="perf__cap">gzipped CSS and JS on a page that has a form, with no jQuery</span></div>
           <div class="perf__stat reveal"><span class="perf__num"><span class="count" data-count="0">0</span> KB</span><span class="perf__cap">and zero extra database queries on pages without a form</span></div>
@@ -243,8 +243,8 @@
       <div class="wrap rigor__wrap">
         <div>
           <p class="label reveal">How it was verified</p>
-          <h2 class="h2 reveal">Every alert path, run against the real API rules.</h2>
-          <p class="rigor__sub reveal">Delivery is the part that fails quietly. So I built a sandbox that intercepts outgoing calls and answers them the way Twilio, Meta and CallMeBot actually do: their documented error codes, template approval states and rate limits.</p>
+          <h2 class="h2 reveal">How I tested the alerts.</h2>
+          <p class="rigor__sub reveal">I built a sandbox that intercepts outgoing calls and answers them the way Twilio, Meta and CallMeBot do, with their documented error codes, template approval states and rate limits.</p>
         </div>
         <ul class="checks reveal">
           <li><span>32 of 32 cases pass</span> Covering SMS, WhatsApp free text, templates, malformed input, wrong credentials and unverified recipients.</li>
@@ -271,7 +271,7 @@
         </div>
         <div class="stack__col reveal">
           <p class="label">Works with</p>
-          <p class="stack__intro">Fourteen services plug straight in, from CF7 and Gravity Forms migration to Stripe, Twilio and the Meta Cloud API.</p>
+          <p class="stack__intro">Fourteen services connect directly, including CF7 and Gravity Forms imports, Stripe, Twilio and the Meta Cloud API.</p>
           <p class="stack__note">Named for compatibility only. No affiliation or endorsement.</p>
         </div>
       </div>
@@ -287,7 +287,7 @@
     <section class="section cta" id="contact">
       <div class="wrap cta__wrap">
         <p class="label label--light reveal">An independent plugin by Syed Zain Ul Abedin</p>
-        <h2 class="cta__title reveal">Want this kind of plugin, or the developer who built it?</h2>
+        <h2 class="cta__title reveal">Need a plugin like this built?</h2>
         <div class="cta__btns reveal">
           <a class="btn btn--red" href="https://zainiphpdev.github.io/">See Zain's portfolio</a>
           <a class="btn btn--light" href="mailto:zainiphpdev@gmail.com?subject=RivetForm">Email me</a>
