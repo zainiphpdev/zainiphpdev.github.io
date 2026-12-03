@@ -81,11 +81,11 @@
   .btn--ink{background:var(--text);color:var(--bg)}
   .btn--line{border:1px solid var(--line-strong)}
   .btn:active{transform:scale(.97)}
-  .btn__wa{width:18px;height:18px;fill:currentColor;position:relative;z-index:1}
-  .btn span{position:relative;z-index:1}
+  .btn__wa{width:18px;height:18px;fill:currentColor;position:relative;z-index:1;flex:none}
+  .btn span:not(.btn__fill){position:relative;z-index:1;white-space:nowrap}
 
   /* hero */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip;padding:118px 0 72px}
   .hero__gl{position:absolute;inset:0;z-index:0}
   .hero__fade{position:absolute;inset:auto 0 0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg))}
   .hero .wrap{position:relative;z-index:2;width:min(1200px,100% - 48px)}
@@ -102,6 +102,18 @@
   .hero__scroll i{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:scrolly 1.8s var(--e) infinite}
   @keyframes scrolly{0%{transform:scaleY(0);transform-origin:top}40%{transform:scaleY(1);transform-origin:top}60%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+  /* floating tool icons in hero */
+  .hero__tools{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .ti{position:absolute;transition:transform .5s var(--e)}
+  .ti__f{display:grid;place-items:center;width:clamp(42px,4vw,56px);height:clamp(42px,4vw,56px);border-radius:14px;
+    background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px);
+    box-shadow:0 12px 34px color-mix(in srgb,var(--text) 10%,transparent);animation:tifloat var(--dur,9s) var(--e) infinite;animation-delay:var(--dly,0s)}
+  .ti i{width:52%;height:52%;background:var(--muted);transition:background .4s var(--e);
+    -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+  .ti--openai i{--src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.1419.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z'/%3E%3C/svg%3E")}
+  @keyframes tifloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+  @media (max-width:760px){.ti{display:none}}
+
   /* marquee */
   .mq{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
   .mq__row{display:inline-flex;white-space:nowrap;will-change:transform}
@@ -116,8 +128,8 @@
 
   /* pinned workflow */
   .build{position:relative}
-  .build__pin{height:100svh;display:grid;align-content:center;overflow:clip}
-  .build__head{position:absolute;top:clamp(80px,12vh,130px);left:0;right:0}
+  .build__pin{position:relative;padding:clamp(80px,11vw,140px) 0;overflow:clip}
+  .build__head{margin:0 auto var(--s6)}
   .stage{position:relative;width:min(1000px,100% - 48px);margin-inline:auto;aspect-ratio:16/9;max-height:62svh}
   .stage__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .stage__svg path{fill:none;stroke:var(--line-strong);stroke-width:2}
@@ -130,7 +142,7 @@
   .wnode.key{border-color:var(--accent)}
   .wnode .glow{position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 2px var(--accent),0 10px 40px color-mix(in srgb,var(--accent) 35%,transparent);opacity:0}
   .pkt{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);transform:translate(-50%,-50%);opacity:0;z-index:3}
-  .build__log{position:absolute;left:50%;bottom:clamp(40px,8vh,90px);transform:translateX(-50%);font-family:var(--mono);font-size:14px;color:var(--muted);text-align:center;width:90%}
+  .build__log{margin-top:var(--s5);text-align:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
   .build__log b{color:var(--accent)}
 
   /* capability cards */
@@ -146,8 +158,10 @@
   .cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
   .cap p{color:var(--muted);font-size:14px;line-height:1.5}
 
-  /* cases horizontal */
-  .cases{position:relative;overflow:clip}
+  /* cases horizontal, free swipe/scroll */
+  .cases{position:relative;overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .cases::-webkit-scrollbar{display:none}
+  .case{scroll-snap-align:start}
   .cases__track{display:flex;gap:24px;will-change:transform;padding-left:max(24px,calc((100vw - 1200px)/2 + 24px))}
   .case{flex:0 0 min(440px,82vw);display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface)}
   .case__tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -181,6 +195,45 @@
   .no-gsap .rv{opacity:1;transform:none}
   .no-gsap .wnode{transform:translate(-50%,-50%)}
 
+  /* workflow gallery (anonymized n8n canvas recreations) */
+  .wfgrid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:var(--s6)}
+  .wfcard{border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden;opacity:0;transform:translateY(30px)}
+  .no-gsap .wfcard,.no-gsap .wn{opacity:1;transform:none}
+  .no-gsap .wn{transform:translate(-50%,-50%)}
+  .no-gsap .wfcanvas svg path,.no-gsap .wfcanvas svg .dot{opacity:1}
+  .wfcard__top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);font-family:var(--mono);font-size:13px}
+  .wfcard__dots{display:flex;gap:7px}
+  .wfcard__dots i{width:11px;height:11px;border-radius:50%;background:var(--line-strong);opacity:.7}
+  .wfcard__fname{color:var(--muted)}
+  .wfcard__live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+  .wfcard__live .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.4s infinite}
+  .wfcard__live.off .d{background:var(--line-strong);animation:none}
+  .wfcanvas{position:relative;width:100%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--line-strong) 60%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,var(--bg);
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .wfcanvas__in{position:relative;margin-inline:auto}
+  .wfcanvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .wfcanvas svg path{fill:none;stroke:color-mix(in srgb,var(--accent) 50%,var(--line-strong));stroke-width:1.6;opacity:0}
+  .wfcanvas svg .dot{fill:color-mix(in srgb,var(--accent) 60%,var(--line-strong));opacity:0}
+  .wn{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px;width:96px;text-align:center;opacity:0}
+  .wn__tile{position:relative;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);box-shadow:0 7px 20px color-mix(in srgb,var(--text) 9%,transparent)}
+  .wn__tile svg{position:static;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .wn--trigger .wn__tile{border-radius:15px 15px 15px 28px}
+  .wn--key .wn__tile{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 26px color-mix(in srgb,var(--accent) 28%,transparent)}
+  .wn__l{font-size:11px;line-height:1.22;color:var(--text);font-weight:500}
+  .wfshot{margin:0;border-top:1px solid var(--line);background:var(--surface-2)}
+  .wfshot img{width:100%;display:block}
+  .wfshot figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);padding:11px 18px;text-align:center;letter-spacing:.04em}
+  .wfcard__body{padding:24px;display:grid;gap:14px;border-top:1px solid var(--line)}
+  .wfcard__body h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+  .wfcard__tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .wfcard__body p{color:var(--muted);font-size:15px;line-height:1.55;max-width:74ch}
+  .wfmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .wfchip{font-family:var(--mono);font-size:12px;color:var(--muted);padding:5px 12px;border:1px solid var(--line);border-radius:var(--rf)}
+  .wfchip b{color:var(--text);font-weight:500}
+  @media (min-width:900px){.wfcard--wide .wfcard__grid{display:grid;grid-template-columns:1.55fr 1fr}
+    .wfcard--wide .wfcard__body{border-top:0;border-left:1px solid var(--line);align-content:center}}
+  @media (max-width:640px){.wn__l{font-size:10px}}
   @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.caps{grid-template-columns:repeat(2,1fr)}.nav__links{display:none}}
   @media (max-width:880px){.cases{overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
     .cases__track{padding-left:24px;padding-right:24px}.case{scroll-snap-align:start}}
@@ -195,7 +248,7 @@
     <div class="nav__bar">
       <a class="brand" href="https://zainiphpdev.github.io/" aria-label="Back to portfolio"><span class="ring">Z</span><span>Zain</span></a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#build">Build</a><a href="#work">Systems</a><a href="#cases">Cases</a><a href="#faq">FAQ</a>
+        <a href="#build">Build</a><a href="#systems">Systems</a><a href="#cases">Cases</a><a href="#faq">FAQ</a>
       </nav>
       <button class="tbtn" type="button" data-theme-toggle aria-label="Switch theme">
         <svg class="tbtn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -209,6 +262,18 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+      <div class="hero__tools" aria-hidden="true">
+        <span class="ti ti--openai" data-d="26" style="left:60%;top:16%;--dur:8s;--dly:-1s"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="18" style="left:87%;top:13%;--dur:9.5s;--dly:-3s;--src:url('https://cdn.simpleicons.org/gmail')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="32" style="left:79%;top:29%;--dur:7.5s;--dly:-2s;--src:url('https://cdn.simpleicons.org/whatsapp')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="16" style="left:66%;top:40%;--dur:10s;--dly:-4s;--src:url('https://cdn.simpleicons.org/stripe')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="24" style="left:72%;top:55%;--dur:8.5s;--dly:-1.5s;--src:url('https://cdn.simpleicons.org/anthropic')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="20" style="left:93%;top:42%;--dur:11s;--dly:-5s;--src:url('https://cdn.simpleicons.org/zapier')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="28" style="left:89%;top:63%;--dur:7s;--dly:-2.5s;--src:url('https://cdn.simpleicons.org/googlegemini')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="18" style="left:58%;top:70%;--dur:9s;--dly:-3.5s;--src:url('https://cdn.simpleicons.org/n8n')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="24" style="left:78%;top:80%;--dur:8s;--dly:-0.5s;--src:url('https://cdn.simpleicons.org/googlesheets')"><span class="ti__f"><i></i></span></span>
+        <span class="ti" data-d="30" style="left:92%;top:85%;--dur:10.5s;--dly:-4.5s;--src:url('https://cdn.simpleicons.org/meta')"><span class="ti__f"><i></i></span></span>
+      </div>
       <div class="hero__fade"></div>
       <div class="wrap">
         <p class="hero__status"><span class="d"></span>100+ workflows built, 37 running live</p>
@@ -287,6 +352,16 @@
           <article class="cap rv"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>SMS systems</h3><p>Text sequences timed to land at the right moment, for audiences that answer a phone first.</p></article>
           <article class="cap rv"><span class="n">4</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Meta Ads lead flows</h3><p>Lead form ads flow straight into the pipeline, no export, no lead left in a dashboard.</p></article>
         </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW GALLERY (anonymized n8n canvas recreations) -->
+    <section class="sec" id="systems" style="padding-bottom:clamp(40px,6vw,70px)">
+      <div class="wrap">
+        <p class="ey rv">Inside the systems</p>
+        <h2 class="h2 rv" style="margin-top:14px">Real workflows, names stripped.</h2>
+        <p class="sub rv">Rebuilt node for node from the live n8n canvases. Client data and credentials removed, the structure left exactly as it runs.</p>
+        <div class="wfgrid" id="wfgrid"></div>
       </div>
     </section>
 
@@ -427,6 +502,14 @@
       new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){if(!raf2)frame();} else {cancelAnimationFrame(raf2);raf2=null;} })}).observe(hero);
     })();
 
+    /* tool-icon parallax (works with or without gsap) */
+    (function(){ var hero=$('.hero'), tis=$$('.ti'); if(!hero||!tis.length||reduced)return;
+      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+        var mx=((e.clientX-r.left)/r.width-.5)*2, my=((e.clientY-r.top)/r.height-.5)*2;
+        tis.forEach(function(t){var d=+t.dataset.d||16; t.style.transform='translate('+(mx*d)+'px,'+(my*d)+'px)';});});
+      hero.addEventListener('pointerleave',function(){tis.forEach(function(t){t.style.transform='';});});
+    })();
+
     if(!hasGSAP){ $$('[data-count]').forEach(function(d){d.textContent=d.dataset.count+(d.dataset.suffix||'');}); return; }
     gsap.registerPlugin(ScrollTrigger);
 
@@ -458,39 +541,251 @@
       c.addEventListener('pointerleave',function(){gsap.to(c,{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'});});
     });
 
-    /* PINNED BUILD timeline */
+    /* AUTO-RUNNING BUILD timeline (loops while in view, no scroll scrub) */
     var stage=$('#stage');
-    if(stage && innerWidth>640){
+    if(stage){
       var paths=['#p0','#p1','#p2','#p3','#p4'].map(function(s){return $(s)});
-      paths.forEach(function(p){var L=1;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
-      gsap.set('.wnode',{xPercent:-50,yPercent:-50,scale:0,opacity:0}); gsap.set('.wnode .glow',{opacity:0});
       var pkt=$('#pkt'), blog=$('#blog');
-      gsap.set(pkt,{left:'16%',top:'27%',opacity:0});
       function logline(t){blog.innerHTML=t;}
-      var tl=gsap.timeline({scrollTrigger:{trigger:'.build',start:'top top',end:'+=2600',scrub:.6,pin:'.build__pin',anticipatePin:1}});
-      tl.to('.wnode[data-n="0"],.wnode[data-n="1"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',stagger:.2,onStart:function(){logline('Lead captured, stored in the CRM')}})
-        .to('#p0,#p1',{strokeDashoffset:0,duration:1,ease:'none'},'>-.2')
-        .to('.wnode[data-n="2"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',onStart:function(){logline('AI agent scores the intent')}})
-        .to('.wnode[data-n="2"] .glow',{opacity:1,duration:.5},'<')
-        .to('#p2,#p3,#p4',{strokeDashoffset:0,duration:1,ease:'none'})
-        .to('.wnode[data-n="3"],.wnode[data-n="4"],.wnode[data-n="5"]',{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',stagger:.15,onStart:function(){logline('Follow ups sent at <b>2h</b>, <b>24h</b>, <b>48h</b>')}})
-        // run a packet through the flow (plugin-free, percent based)
-        .to(pkt,{opacity:1,duration:.2,onStart:function(){logline('Lead flows into the agent')}})
-        .to(pkt,{left:'52%',top:'50%',duration:1,ease:'none'})
-        .to(pkt,{left:'86%',top:'27%',duration:1,ease:'none',onStart:function(){logline('Email sent, then SMS, then a call')}})
-        .to('.wnode[data-n="5"] .glow',{opacity:1,duration:.5,onStart:function(){logline('<b>Reply detected. Call booked.</b>')}})
-        .to(pkt,{opacity:0,duration:.3});
-    } else {
-      gsap.set('.wnode',{xPercent:-50,yPercent:-50,scale:1,opacity:1}); $('#blog').textContent='Form to CRM to AI to follow ups to booked.';
+      var tl=gsap.timeline({repeat:-1,repeatDelay:1.4,paused:true});
+      tl.set('.wnode',{xPercent:-50,yPercent:-50,scale:0,opacity:0})
+        .set('.wnode .glow',{opacity:0})
+        .set(paths,{strokeDasharray:1,strokeDashoffset:1})
+        .set(pkt,{left:'16%',top:'27%',opacity:0})
+        .call(function(){logline('Lead captured, stored in the CRM')})
+        .to('.wnode[data-n="0"],.wnode[data-n="1"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)',stagger:.14})
+        .to('#p0,#p1',{strokeDashoffset:0,duration:.5,ease:'power1.inOut'},'-=.15')
+        .call(function(){logline('AI agent scores the intent')})
+        .to('.wnode[data-n="2"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)'})
+        .to('.wnode[data-n="2"] .glow',{opacity:1,duration:.4},'<')
+        .to('#p2,#p3,#p4',{strokeDashoffset:0,duration:.5,ease:'power1.inOut'})
+        .call(function(){logline('Follow ups sent at <b>2h</b>, <b>24h</b>, <b>48h</b>')})
+        .to('.wnode[data-n="3"],.wnode[data-n="4"],.wnode[data-n="5"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)',stagger:.12})
+        .to(pkt,{opacity:1,duration:.2})
+        .call(function(){logline('Lead flows into the agent')})
+        .to(pkt,{left:'52%',top:'50%',duration:.7,ease:'power1.inOut'})
+        .call(function(){logline('Email, SMS, then a call go out')})
+        .to(pkt,{left:'86%',top:'27%',duration:.7,ease:'power1.inOut'})
+        .to('.wnode[data-n="5"] .glow',{opacity:1,duration:.4})
+        .call(function(){logline('<b>Reply detected. Call booked.</b>')})
+        .to(pkt,{opacity:0,duration:.3,delay:.5});
+      ScrollTrigger.create({trigger:'.build',start:'top 75%',end:'bottom 25%',
+        onEnter:function(){tl.play()},onEnterBack:function(){tl.play()},
+        onLeave:function(){tl.pause()},onLeaveBack:function(){tl.pause()}});
     }
 
-    /* CASES horizontal scroll */
-    var track=$('#casetrack');
-    if(track && innerWidth>880){
-      var dist=track.scrollWidth-innerWidth+48;
-      gsap.to(track,{x:-dist,ease:'none',scrollTrigger:{trigger:'.cases',start:'top top',end:'+='+dist,scrub:.5,pin:true,anticipatePin:1}});
+    ScrollTrigger.refresh();
+  })();
+  </script>
+
+  <!-- ===== Workflow gallery (anonymized n8n canvas recreations) ===== -->
+  <script>
+  (function(){
+    var grid=document.getElementById('wfgrid'); if(!grid) return;
+    var NS='http://www.w3.org/2000/svg';
+
+    var ICON={
+      Trigger:'<path d="M8 6l10 6-10 6z"/>',
+      Schedule:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      Webhook:'<path d="M13 3L5 13h6l-1 8 9-11h-6z"/>',
+      Set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/>',
+      Code:'<path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5"/>',
+      IF:'<path d="M7 4v6a4 4 0 004 4h6"/><path d="M14 11l3 3-3 3"/><circle cx="7" cy="4" r="1.6"/>',
+      Switch:'<path d="M6 5v6a4 4 0 004 4h8M15 12l3 3-3 3"/><circle cx="6" cy="5" r="1.6"/>',
+      HTTP:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
+      Gmail:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/>',
+      SendGrid:'<path d="M21 3L10 14M21 3l-7 18-4-8-7-3z"/>',
+      "Google Sheets":'<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M4.5 9h15M4.5 14h15M10 9v11.5M15 9v11.5"/>',
+      Loop:'<path d="M17 2l3.5 3.5L17 9M20 5.5H8a4 4 0 00-4 4v1M7 22l-3.5-3.5L7 15M4 18.5h12a4 4 0 004-4v-1"/>',
+      "AI Agent":'<path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8z"/><circle cx="18" cy="17" r="1.4"/><circle cx="6" cy="16" r="1.1"/>',
+      Voice:'<path d="M15.5 10.5a3.5 3.5 0 000-7M18 13a7 7 0 000-12M7 4h2.2l1.3 4-1.8 1.3a11 11 0 005 5l1.3-1.8 4 1.3V21a2 2 0 01-2.2 2 18 18 0 01-8-3 18 18 0 01-5.6-5.6 18 18 0 01-3-8A2 2 0 017 4z"/>',
+      Merge:'<path d="M7 4v5a5 5 0 005 5h7M16 11l3 3-3 3"/><circle cx="7" cy="4" r="1.6"/>',
+      Wait:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      NoOp:'<circle cx="12" cy="12" r="5.5"/>'
+    };
+    function icon(t){return ICON[t]||'<rect x="5.5" y="5.5" width="13" height="13" rx="3"/>';}
+    var KEY={'AI Agent':1,'Voice':1}, TRG={'Trigger':1,'Schedule':1,'Webhook':1};
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+    var SCALE=0.6, PADX=72, PADT=58, PADB=70;
+
+    var WF=[
+      {
+        title:'Conversational AI email agent',
+        tag:'AI inbox · RAG',
+        file:'conversational-email-agent.json',
+        live:false, shot:'email-agent.png',
+        blurb:'An inbound email wakes an AI agent that pulls context from a vector knowledge base, writes a grounded reply, sends it and logs both sides of the thread to the CRM. A side form keeps feeding documents into the store.',
+        chips:['19 nodes','GPT-4o-mini','OpenAI embeddings','In-memory vector store','SendGrid','CRM'],
+        nodes:[
+          ['Email trigger (IMAP)','Gmail',-1696,-272],['Parse email fields','Set',-1488,-272],
+          ['Get lead row','Set',-1232,-256],['Insert inbound message','Set',-1008,-256],
+          ['Get previous messages','Set',-784,-256],['Dedupe + build history','Code',-560,-256],
+          ['Duplicate?','IF',-336,-256],['AI agent','AI Agent',-64,-256],
+          ['Chat model (GPT-4o-mini)','AI Agent',-144,-32],['Embeddings (OpenAI)','AI Agent',224,192],
+          ['Insert AI reply message','Set',512,-160],['CRM auth token','HTTP',736,-352],
+          ['Log inbound email (CRM)','HTTP',960,-352],['Log outbound email (CRM)','HTTP',1184,-352],
+          ['File upload form','Webhook',-1200,96],['Default data loader','Code',-912,320],
+          ['Send email (SendGrid)','SendGrid',512,-352],['Vector store (retrieve)','AI Agent',176,-32],
+          ['Vector store (insert)','AI Agent',-976,96],['Conversation memory','AI Agent',16,-32]
+        ],
+        edges:[['Email trigger (IMAP)','Parse email fields'],['Parse email fields','Get lead row'],
+          ['Get lead row','Insert inbound message'],['Insert inbound message','Get previous messages'],
+          ['Get previous messages','Dedupe + build history'],['Dedupe + build history','Duplicate?'],
+          ['Duplicate?','AI agent'],['AI agent','Insert AI reply message'],['AI agent','Send email (SendGrid)'],
+          ['Send email (SendGrid)','CRM auth token'],['CRM auth token','Log inbound email (CRM)'],
+          ['Log inbound email (CRM)','Log outbound email (CRM)'],['Chat model (GPT-4o-mini)','AI agent'],
+          ['Conversation memory','AI agent'],['Vector store (retrieve)','AI agent'],
+          ['Embeddings (OpenAI)','Vector store (retrieve)'],['Embeddings (OpenAI)','Vector store (insert)'],
+          ['File upload form','Vector store (insert)'],['Default data loader','Vector store (insert)']]
+      },
+      {
+        title:'Voice AI lead caller',
+        tag:'Voice AI',
+        file:'voice-ai-lead-caller.json',
+        live:false, shot:'voice-caller.png',
+        blurb:'A rolling dialer pulls new leads from the CRM and places AI voice calls one at a time, gated by a kill switch, dry-run mode, an allowlist and business hours. Every call writes its state straight back to the lead.',
+        chips:['15 nodes','Voice AI (Vapi)','CRM','Kill switch','Dry-run · allowlist','Business hours'],
+        nodes:[
+          ['Start batch','Trigger',0,624],['Config & safety','Set',224,624],['Kill switch','IF',448,624],
+          ['Fetch new leads (CRM)','HTTP',672,528],['Stopped','NoOp',672,720],
+          ['Loop leads','Loop',896,528],['Batch complete','NoOp',1120,-48],
+          ['Business hours?','IF',1120,144],['Allowlist?','IF',1344,48],
+          ['Skip: outside hours','NoOp',1344,240],['Dry-run?','IF',1568,-48],
+          ['Skip: not allowlisted','NoOp',1568,144],['Log: would call','NoOp',1792,144],
+          ['Place call (Voice AI)','Voice',1792,384],['Mark in progress (CRM)','HTTP',2016,384]
+        ],
+        edges:[['Start batch','Config & safety'],['Config & safety','Kill switch'],
+          ['Kill switch','Fetch new leads (CRM)'],['Kill switch','Stopped'],
+          ['Fetch new leads (CRM)','Loop leads'],['Loop leads','Batch complete'],
+          ['Loop leads','Business hours?'],['Business hours?','Allowlist?'],
+          ['Business hours?','Skip: outside hours'],['Allowlist?','Dry-run?'],
+          ['Allowlist?','Skip: not allowlisted'],['Dry-run?','Log: would call'],
+          ['Dry-run?','Place call (Voice AI)'],['Log: would call','Loop leads'],
+          ['Place call (Voice AI)','Mark in progress (CRM)'],['Mark in progress (CRM)','Loop leads'],
+          ['Skip: not allowlisted','Loop leads'],['Skip: outside hours','Loop leads']]
+      },
+      {
+        title:'Meta Ads lead welcome',
+        tag:'Ad intake',
+        file:'meta-ads-lead-welcome.json',
+        live:true, shot:'ad-intake.png',
+        blurb:'New ad leads land in a sheet, get mapped and welcomed by email, then branch to create or update the lead and its email record across the CRM, a data table and the sheet. No lead sits in a dashboard.',
+        chips:['20 nodes','Google Sheets','SendGrid','CRM upsert','Create / update branch'],
+        nodes:[
+          ['Sheet trigger (ad leads)','Schedule',176,128],['Map fields','Set',400,128],
+          ['Transform lead data','Code',624,128],['Loop over items','Loop',848,128],
+          ['Send welcome email (SendGrid)','SendGrid',1072,-112],['Insert email row','Set',1296,-112],
+          ['Get lead row','Set',1520,-112],['Lead exists?','IF',1744,-112],
+          ['CRM auth (update)','HTTP',1968,-208],['Update lead (CRM)','HTTP',2192,-208],
+          ['Create email rec (update)','HTTP',2416,-208],['Upsert lead row (update)','Set',2640,-208],
+          ['Update email row (update)','Set',2864,-208],['Update sheet (update)','Google Sheets',3088,-48],
+          ['CRM auth (create)','HTTP',1968,-16],['Create lead (CRM)','HTTP',2192,-16],
+          ['Create email rec (create)','HTTP',2416,-16],['Upsert lead row (create)','Set',2640,-16],
+          ['Update email row (create)','Set',2864,-16],['Update sheet (create)','Google Sheets',3088,160]
+        ],
+        edges:[['Sheet trigger (ad leads)','Map fields'],['Map fields','Transform lead data'],
+          ['Transform lead data','Loop over items'],['Loop over items','Send welcome email (SendGrid)'],
+          ['Send welcome email (SendGrid)','Insert email row'],['Insert email row','Get lead row'],
+          ['Get lead row','Lead exists?'],['Lead exists?','CRM auth (update)'],['Lead exists?','CRM auth (create)'],
+          ['CRM auth (update)','Update lead (CRM)'],['Update lead (CRM)','Create email rec (update)'],
+          ['Create email rec (update)','Upsert lead row (update)'],['Upsert lead row (update)','Update email row (update)'],
+          ['Update email row (update)','Update sheet (update)'],['Update sheet (update)','Loop over items'],
+          ['CRM auth (create)','Create lead (CRM)'],['Create lead (CRM)','Create email rec (create)'],
+          ['Create email rec (create)','Upsert lead row (create)'],['Upsert lead row (create)','Update email row (create)'],
+          ['Update email row (create)','Update sheet (create)'],['Update sheet (create)','Loop over items']]
+      },
+      {
+        title:'CRM status email router',
+        tag:'CRM automation',
+        file:'crm-status-email-router.json',
+        live:false, shot:'lead-engine.png',
+        blurb:'Pulls leads from the CRM and loops each one past an AI agent that picks the email template matching the lead status, sends it and logs it back. A second branch ingests uploaded files into a vector store for the agent to draw on.',
+        chips:['16 nodes','AI Agent','GPT-4o-mini','Vector store','SendGrid','CRM'],
+        nodes:[
+          ['Manual trigger','Trigger',672,-16],['CRM auth (fetch)','HTTP',960,-16],
+          ['Get leads (CRM)','HTTP',1248,-16],['Split into items','Loop',1472,-16],
+          ['Loop over items','Loop',1696,-16],['AI agent (template router)','AI Agent',1984,-192],
+          ['Send template email (SendGrid)','SendGrid',2544,-192],['CRM auth (log)','HTTP',2768,-192],
+          ['Log email in CRM','HTTP',2992,-16],['File upload form','Webhook',672,288],
+          ['Vector store (insert)','AI Agent',896,288],['Default data loader','Code',976,512],
+          ['Vector store (retrieve)','AI Agent',2176,32],['Embeddings (OpenAI)','AI Agent',2176,416],
+          ['Chat model (GPT-4o-mini)','AI Agent',1920,32],['Conversation memory','AI Agent',2048,64]
+        ],
+        edges:[['Manual trigger','CRM auth (fetch)'],['CRM auth (fetch)','Get leads (CRM)'],
+          ['Get leads (CRM)','Split into items'],['Split into items','Loop over items'],
+          ['Loop over items','AI agent (template router)'],['AI agent (template router)','Send template email (SendGrid)'],
+          ['Send template email (SendGrid)','CRM auth (log)'],['CRM auth (log)','Log email in CRM'],
+          ['Log email in CRM','Loop over items'],['File upload form','Vector store (insert)'],
+          ['Default data loader','Vector store (insert)'],['Embeddings (OpenAI)','Vector store (insert)'],
+          ['Embeddings (OpenAI)','Vector store (retrieve)'],['Chat model (GPT-4o-mini)','AI agent (template router)'],
+          ['Conversation memory','AI agent (template router)'],['Vector store (retrieve)','AI agent (template router)']]
+      }
+    ];
+
+    function build(wf){
+      var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9, map={};
+      wf.nodes.forEach(function(n){minx=Math.min(minx,n[2]);maxx=Math.max(maxx,n[2]);miny=Math.min(miny,n[3]);maxy=Math.max(maxy,n[3]);});
+      var W=(maxx-minx)*SCALE+PADX*2, H=(maxy-miny)*SCALE+PADT+PADB;
+      function X(x){return (x-minx)*SCALE+PADX;} function Y(y){return (y-miny)*SCALE+PADT;}
+      wf.nodes.forEach(function(n){map[n[0]]={x:X(n[2]),y:Y(n[3]),type:n[1]};});
+
+      var card=document.createElement('article'); card.className='wfcard';
+      var liveHtml=wf.live?'<span class="wfcard__live"><span class="d"></span>Running live</span>':'<span class="wfcard__live off"><span class="d"></span>Built</span>';
+      card.innerHTML=
+        '<div class="wfcard__top"><span class="wfcard__dots"><i></i><i></i><i></i></span>'+
+        '<span class="wfcard__fname">'+esc(wf.file)+'</span>'+liveHtml+'</div>'+
+        '<div class="wfcanvas"><div class="wfcanvas__in" style="width:'+W+'px;height:'+H+'px"></div></div>'+
+        '<figure class="wfshot" hidden><figcaption>Live n8n canvas · redacted</figcaption></figure>'+
+        '<div class="wfcard__body"><span class="wfcard__tag">'+esc(wf.tag)+'</span>'+
+        '<h3>'+esc(wf.title)+'</h3><p>'+esc(wf.blurb)+'</p>'+
+        '<div class="wfmeta">'+wf.chips.map(function(c){return '<span class="wfchip">'+esc(c)+'</span>';}).join('')+'</div></div>';
+
+      var inner=card.querySelector('.wfcanvas__in');
+      var svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','none');
+      var paths=[], dots=[];
+      wf.edges.forEach(function(e){var a=map[e[0]],b=map[e[1]]; if(!a||!b)return;
+        var co=Math.max(42,Math.abs(b.x-a.x)*0.45);
+        var p=document.createElementNS(NS,'path');
+        p.setAttribute('d','M '+(a.x+26)+' '+a.y+' C '+(a.x+26+co)+' '+a.y+', '+(b.x-26-co)+' '+b.y+', '+(b.x-26)+' '+b.y);
+        svg.appendChild(p); paths.push(p);
+        [[a.x+26,a.y],[b.x-26,b.y]].forEach(function(c){var d=document.createElementNS(NS,'circle');
+          d.setAttribute('class','dot');d.setAttribute('cx',c[0]);d.setAttribute('cy',c[1]);d.setAttribute('r',3);svg.appendChild(d);dots.push(d);});
+      });
+      inner.appendChild(svg);
+
+      var nodeEls=[];
+      wf.nodes.forEach(function(n){var m=map[n[0]];
+        var el=document.createElement('div');
+        el.className='wn'+(KEY[n[1]]?' wn--key':'')+(TRG[n[1]]?' wn--trigger':'');
+        el.style.left=m.x+'px'; el.style.top=m.y+'px';
+        el.innerHTML='<span class="wn__tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+icon(n[1])+'</svg></span><span class="wn__l">'+esc(n[0])+'</span>';
+        inner.appendChild(el); nodeEls.push(el);
+      });
+      if(wf.shot){var fig=card.querySelector('.wfshot');
+        if(fig){var im=new Image(); im.alt='Redacted n8n workflow canvas'; im.loading='lazy';
+          im.onload=function(){fig.insertBefore(im,fig.firstChild); fig.hidden=false;};
+          im.src='shots/'+wf.shot;}}
+      return {card:card,nodeEls:nodeEls,paths:paths,dots:dots};
     }
 
+    var built=WF.map(function(wf){var b=build(wf);grid.appendChild(b.card);return b;});
+
+    var hasGSAP=!!window.gsap;
+    if(!hasGSAP){ built.forEach(function(b){b.card.style.opacity=1;b.card.style.transform='none';
+      b.nodeEls.forEach(function(n){n.style.opacity=1;n.style.transform='translate(-50%,-50%)';});
+      b.paths.forEach(function(p){p.style.opacity=1;}); b.dots.forEach(function(d){d.style.opacity=1;}); });
+      return;
+    }
+    built.forEach(function(b){
+      gsap.set(b.nodeEls,{opacity:0,scale:.5,transformOrigin:'center center'});
+      var tl=gsap.timeline({paused:true});
+      tl.to(b.card,{opacity:1,y:0,duration:.6,ease:'power3.out'})
+        .to(b.nodeEls,{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)',stagger:.035},'-=.3')
+        .to(b.paths,{opacity:1,duration:.5,stagger:.015},'-=.5')
+        .to(b.dots,{opacity:1,duration:.3,stagger:.01},'<');
+      ScrollTrigger.create({trigger:b.card,start:'top 82%',once:true,onEnter:function(){tl.play();}});
+    });
     ScrollTrigger.refresh();
   })();
   </script>
