@@ -272,6 +272,25 @@
   .sysr__eng li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--text)}
   .sysr__eng li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:1.5px;background:var(--accent)}
   .sysl__note{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  /* auto scroll tour */
+  .tour{position:fixed;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);z-index:60;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
+  .tour.is-in{opacity:1;transform:none;pointer-events:auto}
+  .tour__btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border-radius:var(--rf);border:1px solid var(--line);
+    background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--text) 10%,transparent);transition:border-color .3s}
+  .tour__btn:hover{border-color:var(--line-strong)}
+  .tour__btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .tour__ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg)}
+  .tour__ic svg{width:10px;height:10px;fill:currentColor}
+  .tour__play,.tour.is-off .tour__pause{display:none}
+  .tour.is-off .tour__play{display:block}
+  .tour__st{color:var(--muted)}
+  .tour__bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
+  .tour__bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+  .tour.is-held .tour__bar i{animation-play-state:paused!important;opacity:.4}
+  .tour.is-off .tour__bar{display:none}
+  @keyframes tourbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media print{.tour{display:none}}
   </style>
 </head>
 <body class="no-gsap">
@@ -609,6 +628,17 @@
     </section>
   </main>
 
+  <div class="tour" id="tour">
+    <button class="tour__btn" type="button" aria-pressed="true" aria-label="Auto scroll, turn off">
+      <span class="tour__ic" aria-hidden="true">
+        <svg class="tour__pause" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
+        <svg class="tour__play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>
+      </span>
+      <span>Auto scroll</span><span class="tour__st">On</span>
+      <span class="tour__bar" aria-hidden="true"><i></i></span>
+    </button>
+  </div>
+
   <footer class="foot"><div class="wrap"><span>Syed Zain Ul Abedin, AI &amp; automation</span><a href="https://zainiphpdev.github.io/">zainiphpdev.github.io</a></div></footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -652,6 +682,72 @@
       var id=a.getAttribute('href');if(id.length<2)return;var t=$(id);if(!t)return;e.preventDefault();
       if(lenis)lenis.scrollTo(t,{offset:-20});else t.scrollIntoView({behavior:'smooth'});
     })});
+
+    /* Auto scroll tour: glides section to section, mouse movement or any input holds it */
+    (function(){
+      var box=$('#tour'); if(!box) return;
+      var btn=$('.tour__btn',box), st=$('.tour__st',box), bar=$('.tour__bar i',box);
+      var on=!reduced; try{var saved=localStorage.getItem('autotour'); if(saved==='off')on=false; if(saved==='on')on=true;}catch(e){}
+      var held=false, moving=false, timer=null, holdT=null, lx=null, ly=null, started=false;
+      var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+      function maxS(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
+      function topGap(){var n=$('.nav__bar');return n?n.getBoundingClientRect().bottom+14:0}
+      function stops(){
+        var vh=innerHeight, y0=window.scrollY, off=topGap(), m=maxS(), out=[0];
+        $$('main > section').forEach(function(sec){
+          var r=sec.getBoundingClientRect(), top=r.top+y0-off, bot=r.bottom+y0;
+          if(top>4) out.push(top);
+          for(var y=top+vh*.7; y<bot-vh*.95; y+=vh*.7) out.push(y);
+        });
+        out.push(m);
+        out=out.map(function(y){return Math.round(Math.max(0,Math.min(m,y)))}).sort(function(a,b){return a-b});
+        return out.filter(function(y,i){return i===0||y-out[i-1]>140});
+      }
+      function label(t){st.textContent=t}
+      function runBar(ms){bar.style.animation='none';void bar.offsetWidth;bar.style.animation='tourbar '+ms+'ms linear forwards'}
+      function halt(){if(moving){moving=false; if(lenis)lenis.scrollTo(window.scrollY,{immediate:true,force:true}); else window.scrollTo(0,window.scrollY);}}
+      function glide(y,d,cb){
+        moving=true;
+        if(lenis) lenis.scrollTo(y,{duration:d,easing:ease,force:true,onComplete:function(){if(moving){moving=false;cb();}}});
+        else{window.scrollTo({top:y,behavior:'smooth'}); setTimeout(function(){if(moving){moving=false;cb();}},d*1000);}
+      }
+      function dwell(ms){clearTimeout(timer); if(!on||held)return; label('On'); runBar(ms); timer=setTimeout(step,ms);}
+      function step(){
+        clearTimeout(timer); if(!on||held||document.hidden)return;
+        var s=stops(), y=window.scrollY, next=null;
+        for(var i=0;i<s.length;i++){if(s[i]>y+30){next=s[i];break;}}
+        var back=next===null; if(back)next=0;
+        var d=back?Math.min(4.2,1.6+y/5000):Math.max(1.1,Math.min(2.4,Math.abs(next-y)/650));
+        bar.style.animation='none';
+        glide(next,d,function(){dwell(back?5200:3800)});
+      }
+      function hold(ms){
+        if(!on||!started)return;
+        halt(); clearTimeout(timer); clearTimeout(holdT);
+        if(!held){held=true; box.classList.add('is-held'); label('Paused');}
+        holdT=setTimeout(function(){held=false; box.classList.remove('is-held'); dwell(2400);},ms);
+      }
+      function setOn(v,save){
+        on=v; box.classList.toggle('is-off',!on); btn.setAttribute('aria-pressed',on?'true':'false');
+        btn.setAttribute('aria-label',on?'Auto scroll, turn off':'Auto scroll, turn on');
+        if(save){try{localStorage.setItem('autotour',on?'on':'off')}catch(e){}}
+        clearTimeout(timer); clearTimeout(holdT); held=false; box.classList.remove('is-held');
+        if(on){started=true; dwell(1200);} else {halt(); label('Off');}
+      }
+      btn.addEventListener('click',function(e){e.stopPropagation(); setOn(!on,true);});
+      /* mouse movement holds the page where it is; synthetic moves caused by scrolling are ignored */
+      document.addEventListener('mousemove',function(e){
+        if(lx===e.clientX&&ly===e.clientY)return; lx=e.clientX; ly=e.clientY;
+        if(box.contains(e.target))return; hold(2600);
+      },{passive:true});
+      document.documentElement.addEventListener('mouseleave',function(){if(held&&on){clearTimeout(holdT);holdT=setTimeout(function(){held=false;box.classList.remove('is-held');dwell(1600);},700);}});
+      ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+        document.addEventListener(ev,function(e){if(box.contains(e.target))return; hold(ev==='keydown'||ev==='pointerdown'?6000:4500);},{capture:true,passive:true});
+      });
+      document.addEventListener('visibilitychange',function(){if(document.hidden){halt();clearTimeout(timer);}else if(on&&!held&&started){dwell(2400);}});
+      if(!on){box.classList.add('is-off');label('Off');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Auto scroll, turn on');}
+      setTimeout(function(){box.classList.add('is-in'); if(on){started=true; dwell(3200);}},1400);
+    })();
 
     if(!hasGSAP){ $$('[data-count]').forEach(function(d){d.textContent=d.dataset.count+(d.dataset.suffix||'');}); return; }
     gsap.registerPlugin(ScrollTrigger);
