@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI &amp; Automation Systems, Syed Zain Ul Abedin</title>
-  <meta name="description" content="Over 100 n8n automation workflows: AI lead engagement, CRM automation, RAG chatbots, AI email agents, voice AI calling and multi channel follow ups. Built by Syed Zain Ul Abedin.">
+  <meta name="description" content="I build automation in n8n: AI lead engagement, CRM automation, RAG chatbots, AI email agents, voice AI calling and multi channel follow ups. Over 100 workflows, 37 running in production.">
   <meta name="theme-color" content="#F5F4F0">
   <link rel="canonical" href="https://zainiphpdev.github.io/automation/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI &amp; Automation Systems, Syed Zain Ul Abedin">
-  <meta property="og:description" content="Over 100 n8n workflows that capture leads, qualify them with AI and follow up across email, SMS and voice.">
+  <meta property="og:description" content="Over 100 n8n workflows that capture leads, score them with an AI agent and follow up by email, SMS and voice.">
   <meta property="og:url" content="https://zainiphpdev.github.io/automation/">
   <meta property="og:image" content="https://zainiphpdev.github.io/assets/img/share.jpg">
   <meta name="twitter:card" content="summary">
@@ -51,11 +51,11 @@
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
   .mono{font-family:var(--mono)}.muted{color:var(--muted)}
-  .ey{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .ey{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .ey::before{content:"";width:26px;height:2px;background:var(--accent)}
-  .h2{font-size:clamp(32px,5vw,56px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
-  .sub{color:var(--muted);max-width:60ch;margin-top:18px;font-size:clamp(16px,1.4vw,19px)}
-  .sec{padding:clamp(80px,11vw,150px) 0;position:relative}
+  .h2{font-size:clamp(27px,3.4vw,42px);font-weight:600;line-height:1.08;letter-spacing:-.025em}
+  .sub{color:var(--muted);max-width:62ch;margin-top:16px;font-size:clamp(15px,1.2vw,17px)}
+  .sec{padding:clamp(72px,9vw,124px) 0;position:relative}
 
   /* nav */
   .nav{position:fixed;inset:16px 0 auto;z-index:60;display:flex;justify-content:center;pointer-events:none}
@@ -81,120 +81,142 @@
   .btn--ink{background:var(--text);color:var(--bg)}
   .btn--line{border:1px solid var(--line-strong)}
   .btn:active{transform:scale(.97)}
-  .btn__wa{width:18px;height:18px;fill:currentColor;position:relative;z-index:1;flex:none}
-  .btn span:not(.btn__fill){position:relative;z-index:1;white-space:nowrap}
+  .btn__wa{width:18px;height:18px;fill:currentColor;position:relative;z-index:1}
+  .btn>span:not(.btn__fill){position:relative;z-index:1;white-space:nowrap}
 
   /* hero */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip;padding:118px 0 72px}
-  .hero__gl{position:absolute;inset:0;z-index:0}
-  .hero__fade{position:absolute;inset:auto 0 0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg))}
-  .hero .wrap{position:relative;z-index:2;width:min(1200px,100% - 48px)}
-  .hero__status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-bottom:26px;font-family:var(--mono)}
-  .hero__status .d{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-  .hero h1{font-size:clamp(48px,8.4vw,112px);font-weight:600;line-height:.96;letter-spacing:-.045em;max-width:16ch}
-  .hero h1 .ln{display:block;overflow:clip}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:clip;
+    padding:clamp(104px,13vh,140px) 0 clamp(80px,11vh,112px)}
+  .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(28px,4.5vw,60px);align-items:center}
+  .hero h1{font-size:clamp(38px,5.6vw,76px);font-weight:600;line-height:1.0;letter-spacing:-.035em;max-width:14ch}
+  .hero h1 .ln{display:block;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
   .hero h1 .ln > span{display:block}
   .hero h1 .ac{color:var(--accent)}
-  .hero__sub{max-width:52ch;color:var(--muted);font-size:clamp(16px,1.5vw,20px);margin-top:28px}
-  .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-  .hero__scroll{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-  .hero__scroll i{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:scrolly 1.8s var(--e) infinite}
+  .hero__sub{max-width:50ch;color:var(--muted);font-size:clamp(15px,1.25vw,18px);margin-top:22px}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero__scroll{position:absolute;left:50%;bottom:24px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .hero__scroll i{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:scrolly 1.8s var(--e) infinite}
   @keyframes scrolly{0%{transform:scaleY(0);transform-origin:top}40%{transform:scaleY(1);transform-origin:top}60%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-  /* floating tool icons in hero */
-  .hero__tools{position:absolute;inset:0;z-index:1;pointer-events:none}
-  .ti{position:absolute;transition:transform .5s var(--e)}
-  .ti__f{display:grid;place-items:center;width:clamp(42px,4vw,56px);height:clamp(42px,4vw,56px);border-radius:14px;
-    background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px);
-    box-shadow:0 12px 34px color-mix(in srgb,var(--text) 10%,transparent);animation:tifloat var(--dur,9s) var(--e) infinite;animation-delay:var(--dly,0s)}
-  .ti i{width:52%;height:52%;background:var(--muted);transition:background .4s var(--e);
-    -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-  .ti--openai i{--src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.1419.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z'/%3E%3C/svg%3E")}
-  @keyframes tifloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(1.5deg)}}
-  @media (max-width:760px){.ti{display:none}}
+  /* live workflow graph */
+  .hero__graph{position:relative;will-change:transform}
+  .fg{width:100%;height:auto;overflow:visible}
+  .fg__edge{fill:none;stroke:var(--line-strong);stroke-width:1.6;
+    transition:stroke .25s linear,stroke-width .25s linear}
+  .fg__edge.is-live{stroke:var(--accent);stroke-width:2.4}
+  .fg__card{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+  .fg__ring{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0}
+  .fg__logo{fill:var(--muted)}
+  .fg__label{font-family:var(--font);font-size:13px;font-weight:600;fill:var(--text)}
+  .fg__n.is-hub .fg__card{stroke:var(--accent);stroke-width:1.6}
+  .fg__n.is-hub .fg__logo,.fg__n.is-ai .fg__logo{fill:var(--accent)}
+  .fg__pkt{fill:var(--accent);opacity:0}
 
   /* marquee */
-  .mq{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .mq{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
   .mq__row{display:inline-flex;white-space:nowrap;will-change:transform}
-  .mq__row span{font-family:var(--mono);font-size:15px;color:var(--muted);padding:0 24px;display:inline-flex;align-items:center;gap:24px}
-  .mq__row span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6}
+  .mq__i{display:inline-flex;align-items:center;gap:10px;padding:0 24px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+  .mq__i svg{width:17px;height:17px;fill:currentColor;opacity:.9}
+  .mq__i.txt::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
 
   /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s7)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s6)}
   .stat{position:relative;padding-top:var(--s2);border-top:1px solid var(--line)}
-  .stat dd{font-size:clamp(40px,5.5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}
-  .stat dt{color:var(--muted);font-family:var(--mono);font-size:13px;letter-spacing:.04em;margin-top:10px}
+  .stat dd{font-size:clamp(32px,3.6vw,46px);font-weight:600;letter-spacing:-.025em;line-height:1}
+  .stat dt{color:var(--muted);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;margin-top:9px}
 
-  /* pinned workflow */
+  /* execution log */
   .build{position:relative}
-  .build__pin{position:relative;padding:clamp(80px,11vw,140px) 0;overflow:clip}
-  .build__head{margin:0 auto var(--s6)}
-  .stage{position:relative;width:min(1000px,100% - 48px);margin-inline:auto;aspect-ratio:16/9;max-height:62svh}
-  .stage__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .stage__svg path{fill:none;stroke:var(--line-strong);stroke-width:2}
-  .stage__svg path.flow{stroke:var(--accent);stroke-width:2.5}
-  .wnode{position:absolute;display:grid;gap:4px;justify-items:center;text-align:center;
-    min-width:116px;padding:14px 16px;border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);
-    box-shadow:0 20px 50px color-mix(in srgb,var(--text) 10%,transparent)}
-  .wnode .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .wnode .v{font-weight:600;font-size:15px}
-  .wnode.key{border-color:var(--accent)}
-  .wnode .glow{position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 2px var(--accent),0 10px 40px color-mix(in srgb,var(--accent) 35%,transparent);opacity:0}
-  .pkt{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);transform:translate(-50%,-50%);opacity:0;z-index:3}
-  .build__log{margin-top:var(--s5);text-align:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
-  .build__log b{color:var(--accent)}
+  .build__head{display:grid;justify-items:center;text-align:center}
+  .xlog{width:min(840px,100% - 48px);margin:clamp(36px,5vw,56px) auto 0;border:1px solid var(--line);
+    border-radius:var(--r3);background:var(--surface);overflow:hidden;
+    box-shadow:0 30px 70px color-mix(in srgb,var(--text) 9%,transparent)}
+  .xlog__bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .xlog__dot{width:9px;height:9px;border-radius:50%;background:var(--line-strong);flex:none}
+  .xlog__title{flex:1;font-size:12.5px;color:var(--muted);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xlog__tag{display:inline-flex;align-items:center;gap:7px;flex:none;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+  .xlog__tag i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:lpulse 2.2s infinite}
+  @keyframes lpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .xlog__rows{display:grid;padding:8px 0}
+  .xrow{display:grid;grid-template-columns:124px 22px 86px minmax(0,1fr) 18px;align-items:center;gap:14px;
+    padding:9px 18px;opacity:0}
+  .no-gsap .xrow{opacity:1}
+  .xrow__t{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .xrow__rel{font-style:normal;font-size:10px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+    border-radius:var(--rf);padding:1px 6px;margin-left:5px}
+  .xrow__ic{display:grid;place-items:center;width:22px;height:22px}
+  .xrow__ic svg{width:15px;height:15px;fill:var(--muted)}
+  .xrow__src{font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap}
+  .xrow__msg{font-size:14px;color:var(--muted);min-width:0}
+  .xrow__ok svg{width:16px;height:16px;fill:none;stroke:var(--ok);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .xrow.is-stop .xrow__msg{color:var(--text);font-weight:500}
+  .xrow.is-stop .xrow__ic svg{fill:var(--accent)}
+  .xrow.is-stop .xrow__ok svg{stroke:var(--accent)}
+  .xlog__caret{display:flex;align-items:center;gap:9px;padding:12px 18px 16px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .xlog__caret b{width:8px;height:14px;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+  .xlog__note{margin:16px auto 0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
 
   /* capability cards */
   .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:var(--s6)}
-  .cap{position:relative;padding:26px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden;
+  .cap{position:relative;padding:24px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden;
     transform-style:preserve-3d;transition:border-color .4s var(--e)}
   .cap::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
     background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%)}
   .cap:hover{border-color:var(--line-strong)}.cap:hover::before{opacity:1}
-  .cap .n{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:13px;color:var(--accent)}
-  .cap .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--line);margin-bottom:18px}
-  .cap .ic svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.7}
-  .cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
-  .cap p{color:var(--muted);font-size:14px;line-height:1.5}
+  .cap .n{position:absolute;top:20px;right:22px;font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+  .cap .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--line);margin-bottom:16px}
+  .cap .ic svg{width:21px;height:21px;fill:none;stroke:var(--accent);stroke-width:1.7}
+  .cap h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:7px}
+  .cap p{color:var(--muted);font-size:13.5px;line-height:1.5}
 
-  /* cases horizontal, free swipe/scroll */
-  .cases{position:relative;overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .cases::-webkit-scrollbar{display:none}
-  .case{scroll-snap-align:start}
-  .cases__track{display:flex;gap:24px;will-change:transform;padding-left:max(24px,calc((100vw - 1200px)/2 + 24px))}
-  .case{flex:0 0 min(440px,82vw);display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface)}
-  .case__tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-  .case h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
-  .case p{color:var(--muted);font-size:15px;line-height:1.55}
-  .case__built{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  /* cases, two rows */
+  .cases__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:var(--s5)}
+  .case{display:flex;flex-direction:column;gap:11px;padding:28px;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);
+    transition:border-color .4s var(--e)}
+  .case:hover{border-color:var(--line-strong)}
+  .case__tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .case h3{font-size:21px;font-weight:600;letter-spacing:-.015em}
+  .case p{color:var(--muted);font-size:14.5px;line-height:1.55}
+  .case__built{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:grid;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted)}
   .case__built b{color:var(--text);font-weight:500}
 
   /* faq */
-  .faq{border-top:1px solid var(--line);max-width:860px;margin-inline:auto}
+  .faq{border-top:1px solid var(--line);max-width:840px;margin-inline:auto}
   .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:19px;font-weight:500;transition:color .3s}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:17px;font-weight:500;transition:color .3s}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary:hover{color:var(--accent)}
-  .faq summary i{position:relative;flex:none;width:16px;height:16px;margin-top:5px}
+  .faq summary i{position:relative;flex:none;width:16px;height:16px;margin-top:4px}
   .faq summary i::before,.faq summary i::after{content:"";position:absolute;inset:7px 0 auto;height:2px;background:currentColor;transition:transform .4s var(--e)}
   .faq summary i::after{transform:rotate(90deg)}
   .faq details[open] summary i::after{transform:rotate(0)}
-  .faq p{color:var(--muted);padding:0 40px 24px 0;max-width:70ch}
+  .faq p{color:var(--muted);padding:0 40px 22px 0;max-width:72ch;font-size:15.5px}
 
   /* contact */
   .contact{text-align:center}
-  .contact h2{max-width:18ch;margin:14px auto 0}
-  .contact .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
-  .foot{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .contact h2{max-width:20ch;margin:14px auto 0}
+  .contact .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
+  .foot{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
   .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .foot a:hover{color:var(--accent)}
 
   /* reveal base (GSAP enhances; this is the no-JS/initial state) */
-  .rv{opacity:0;transform:translateY(30px)}
+  .rv{opacity:0;transform:translateY(26px)}
   .no-gsap .rv{opacity:1;transform:none}
-  .no-gsap .wnode{transform:translate(-50%,-50%)}
 
+  @media (max-width:1100px){.caps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:980px){.hero__grid{grid-template-columns:1fr}.hero__graph{display:none}
+    .nav__links{display:none}.hero h1{max-width:18ch}}
+  @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.cases__grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.xrow{grid-template-columns:auto 20px minmax(0,1fr);gap:11px;padding:8px 14px}
+    .xrow__src,.xrow__ok{display:none}.xrow__t{font-size:11px}.xrow__msg{font-size:13px}
+    .xlog{width:min(840px,100% - 32px)}.xlog__title{font-size:11.5px}}
+  @media (max-width:640px){.wrap{width:min(1200px,100% - 32px)}.caps{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+    .case{padding:24px}}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
   /* workflow gallery (anonymized n8n canvas recreations) */
   .wfgrid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:var(--s6)}
   .wfcard{border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden;opacity:0;transform:translateY(30px)}
@@ -234,13 +256,6 @@
   @media (min-width:900px){.wfcard--wide .wfcard__grid{display:grid;grid-template-columns:1.55fr 1fr}
     .wfcard--wide .wfcard__body{border-top:0;border-left:1px solid var(--line);align-content:center}}
   @media (max-width:640px){.wn__l{font-size:10px}}
-  @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.caps{grid-template-columns:repeat(2,1fr)}.nav__links{display:none}}
-  @media (max-width:880px){.cases{overflow-x:auto;overflow-y:clip;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-    .cases__track{padding-left:24px;padding-right:24px}.case{scroll-snap-align:start}}
-  @media (max-width:640px){.wrap{width:min(1200px,100% - 32px)}.caps{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
-    .build__pin{height:auto;padding:120px 0 60px}.stage{aspect-ratio:3/4;max-height:none;height:500px}
-    .wnode{min-width:84px;padding:10px 8px}.wnode .v{font-size:13px;line-height:1.1}.wnode .k{font-size:9px}}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero__gl{display:none}}
   </style>
 </head>
 <body class="no-gsap">
@@ -261,31 +276,83 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top">
-      <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
-      <div class="hero__tools" aria-hidden="true">
-        <span class="ti ti--openai" data-d="26" style="left:60%;top:16%;--dur:8s;--dly:-1s"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="18" style="left:87%;top:13%;--dur:9.5s;--dly:-3s;--src:url('https://cdn.simpleicons.org/gmail')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="32" style="left:79%;top:29%;--dur:7.5s;--dly:-2s;--src:url('https://cdn.simpleicons.org/whatsapp')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="16" style="left:66%;top:40%;--dur:10s;--dly:-4s;--src:url('https://cdn.simpleicons.org/stripe')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="24" style="left:72%;top:55%;--dur:8.5s;--dly:-1.5s;--src:url('https://cdn.simpleicons.org/anthropic')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="20" style="left:93%;top:42%;--dur:11s;--dly:-5s;--src:url('https://cdn.simpleicons.org/zapier')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="28" style="left:89%;top:63%;--dur:7s;--dly:-2.5s;--src:url('https://cdn.simpleicons.org/googlegemini')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="18" style="left:58%;top:70%;--dur:9s;--dly:-3.5s;--src:url('https://cdn.simpleicons.org/n8n')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="24" style="left:78%;top:80%;--dur:8s;--dly:-0.5s;--src:url('https://cdn.simpleicons.org/googlesheets')"><span class="ti__f"><i></i></span></span>
-        <span class="ti" data-d="30" style="left:92%;top:85%;--dur:10.5s;--dly:-4.5s;--src:url('https://cdn.simpleicons.org/meta')"><span class="ti__f"><i></i></span></span>
-      </div>
-      <div class="hero__fade"></div>
-      <div class="wrap">
-        <p class="hero__status"><span class="d"></span>100+ workflows built, 37 running live</p>
-        <h1>
-          <span class="ln"><span class="w">Systems</span></span>
-          <span class="ln"><span class="w">that run</span></span>
-          <span class="ln"><span class="w ac">themselves.</span></span>
-        </h1>
-        <p class="hero__sub">Over 100 workflows built in n8n that capture leads, qualify them with AI, then follow up across email, SMS and voice. The busywork runs on its own, with no one pressing a button.</p>
-        <div class="hero__cta">
-          <a class="btn btn--ink" href="#build" data-fill><span class="btn__fill"></span><span>See it run</span></a>
-          <a class="btn btn--line" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill><span class="btn__fill"></span><svg class="btn__wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>WhatsApp</span></a>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1>
+            <span class="ln"><span class="w">Systems</span></span>
+            <span class="ln"><span class="w">that run</span></span>
+            <span class="ln"><span class="w ac">themselves.</span></span>
+          </h1>
+          <p class="hero__sub">I build automation in n8n. Over 100 workflows so far, 37 of them running in production right now. They take a lead in, score it with an AI agent, then follow up by email, SMS and voice until someone replies.</p>
+          <div class="hero__cta">
+            <a class="btn btn--ink" href="#build" data-fill><span class="btn__fill"></span><span>See one run</span></a>
+            <a class="btn btn--line" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill><span class="btn__fill"></span><svg class="btn__wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>WhatsApp me</span></a>
+          </div>
+        </div>
+
+        <div class="hero__graph" id="graph">
+          <svg class="fg" viewBox="0 0 544 470" aria-hidden="true">
+            <g class="fg__edges">
+              <path class="fg__edge" id="e0" d="M124,70 C170,70 170,152 216,152"/>
+              <path class="fg__edge" id="e1" d="M124,235 C170,235 170,152 216,152"/>
+              <path class="fg__edge" id="e2" d="M124,400 C176,400 164,152 216,152"/>
+              <path class="fg__edge" id="e3" d="M272,178 L272,292"/>
+              <path class="fg__edge" id="e4" d="M328,318 C380,318 368,70 420,70"/>
+              <path class="fg__edge" id="e5" d="M328,318 C374,318 370,235 420,235"/>
+              <path class="fg__edge" id="e6" d="M328,318 C374,318 370,400 420,400"/>
+            </g>
+            <g class="fg__n" data-i="0" transform="translate(68,70)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">Lead ad</text>
+            </g></g>
+            <g class="fg__n" data-i="1" transform="translate(68,235)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">Form</text>
+            </g></g>
+            <g class="fg__n" data-i="2" transform="translate(68,400)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">Inbox</text>
+            </g></g>
+            <g class="fg__n is-hub" data-i="3" transform="translate(272,152)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">n8n</text>
+            </g></g>
+            <g class="fg__n is-ai" data-i="4" transform="translate(272,318)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">AI agent</text>
+            </g></g>
+            <g class="fg__n" data-i="5" transform="translate(476,70)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M.8 24h13.6c.88 0 1.6-.72 1.6-1.6v-4.8c0-.88-.72-1.6-1.6-1.6H9.6c-.88 0-1.6-.72-1.6-1.6V9.6C8 8.72 7.28 8 6.4 8H1.6C.72 8 0 8.72 0 9.6v13.6c0 .44.36.8.8.8zM23.2 0H9.6C8.72 0 8 .72 8 1.6v4.8C8 7.28 8.72 8 9.6 8h4.8c.88 0 1.6.72 1.6 1.6v4.8c0 .88.72 1.6 1.6 1.6h4.8c.88 0 1.6-.72 1.6-1.6V.8c0-.44-.36-.8-.8-.8Z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">Email</text>
+            </g></g>
+            <g class="fg__n" data-i="6" transform="translate(476,235)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">SMS</text>
+            </g></g>
+            <g class="fg__n" data-i="7" transform="translate(476,400)"><g class="fg__ns">
+              <rect class="fg__ring" x="-60" y="-30" width="120" height="60" rx="18"/>
+              <rect class="fg__card" x="-56" y="-26" width="112" height="52" rx="15"/>
+              <g class="fg__logo" transform="translate(-42,-10) scale(.8333)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></g>
+              <text class="fg__label" x="-14" y="0" dominant-baseline="central">WhatsApp</text>
+            </g></g>
+            <circle class="fg__pkt" r="4.5"></circle>
+            <circle class="fg__pkt" r="4.5"></circle>
+            <circle class="fg__pkt" r="4.5"></circle>
+          </svg>
         </div>
       </div>
       <div class="hero__scroll"><span>Scroll</span><i></i></div>
@@ -293,47 +360,68 @@
 
     <!-- MARQUEE -->
     <div class="mq" aria-hidden="true"><div class="mq__row" id="mq">
-      <span>n8n</span><span>OpenAI GPT-4o</span><span>Gemini 2.5</span><span>Cohere</span><span>SuiteCRM</span><span>Gmail</span><span>Google Sheets</span><span>Vapi Voice AI</span><span>SMS</span><span>Meta Ads</span><span>Webhooks</span><span>RAG</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg>n8n</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>OpenAI</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>Anthropic</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Gemini</span>
+      <span class="mq__i txt">Cohere</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Gmail</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg>Sheets</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg>Twilio</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M.8 24h13.6c.88 0 1.6-.72 1.6-1.6v-4.8c0-.88-.72-1.6-1.6-1.6H9.6c-.88 0-1.6-.72-1.6-1.6V9.6C8 8.72 7.28 8 6.4 8H1.6C.72 8 0 8.72 0 9.6v13.6c0 .44.36.8.8.8zM23.2 0H9.6C8.72 0 8 .72 8 1.6v4.8C8 7.28 8.72 8 9.6 8h4.8c.88 0 1.6.72 1.6 1.6v4.8c0 .88.72 1.6 1.6 1.6h4.8c.88 0 1.6-.72 1.6-1.6V.8c0-.44-.36-.8-.8-.8Z"/></svg>SendGrid</span>
+      <span class="mq__i txt">SuiteCRM</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>Meta Ads</span>
+      <span class="mq__i txt">Vapi</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg>HubSpot</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Slack</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M4.157 0A4.151 4.151 0 0 0 0 4.161v15.678A4.151 4.151 0 0 0 4.157 24h15.682A4.152 4.152 0 0 0 24 19.839V4.161A4.152 4.152 0 0 0 19.839 0H4.157Zm10.61 8.761h.03a.577.577 0 0 1 .23.038.585.585 0 0 1 .201.124.63.63 0 0 1 .162.431.612.612 0 0 1-.162.435.58.58 0 0 1-.201.128.58.58 0 0 1-.23.042.529.529 0 0 1-.235-.042.585.585 0 0 1-.332-.328.559.559 0 0 1-.038-.235.613.613 0 0 1 .17-.431.59.59 0 0 1 .405-.162Zm2.853 1.572c.03.004.061.004.095.004.325-.011.646.064.937.219.238.144.431.355.552.609.128.279.189.582.185.888v.193a2 2 0 0 1 0 .219h-2.498c.003.227.075.45.204.642a.78.78 0 0 0 .646.265.714.714 0 0 0 .484-.136.642.642 0 0 0 .23-.318l.915.257a1.398 1.398 0 0 1-.28.537c-.14.159-.321.284-.521.355a2.234 2.234 0 0 1-.836.136 1.923 1.923 0 0 1-1.001-.245 1.618 1.618 0 0 1-.665-.703 2.221 2.221 0 0 1-.227-1.036 1.95 1.95 0 0 1 .48-1.398 1.9 1.9 0 0 1 1.3-.488Zm-9.607.023c.162.004.325.026.48.079.207.065.4.174.563.314.26.302.393.692.366 1.088v2.276H8.53l-.109-.711h-.065c-.064.163-.155.31-.272.439a1.122 1.122 0 0 1-.374.264 1.023 1.023 0 0 1-.453.083 1.334 1.334 0 0 1-.866-.264.965.965 0 0 1-.329-.801.993.993 0 0 1 .076-.431 1.02 1.02 0 0 1 .242-.363 1.478 1.478 0 0 1 1.043-.303h.952v-.181a.696.696 0 0 0-.136-.454.553.553 0 0 0-.438-.154.695.695 0 0 0-.378.086.48.48 0 0 0-.193.254l-.99-.144a1.26 1.26 0 0 1 .257-.563c.14-.174.321-.302.533-.378.261-.091.54-.136.82-.129.053-.003.106-.007.163-.007Zm4.384.007c.174 0 .347.038.506.114.182.083.34.211.458.374.257.423.377.911.351 1.406a2.53 2.53 0 0 1-.355 1.448 1.148 1.148 0 0 1-1.009.517c-.204 0-.401-.045-.582-.136a1.052 1.052 0 0 1-.48-.457 1.298 1.298 0 0 1-.114-.234h-.045l.004 1.784h-1.059v-4.713h.904l.117.805h.057c.068-.208.177-.401.328-.56a1.129 1.129 0 0 1 .843-.344h.076v-.004Zm7.559.084h.903l.113.805h.053a1.37 1.37 0 0 1 .235-.484.813.813 0 0 1 .313-.242.82.82 0 0 1 .39-.076h.234v1.051h-.401a.662.662 0 0 0-.313.008.623.623 0 0 0-.272.155.663.663 0 0 0-.174.26.683.683 0 0 0-.027.314v1.875h-1.054v-3.666Zm-17.515.003h3.262v.896L3.73 13.104l.034.113h1.973l.042.9H2.4v-.9l1.931-1.754-.045-.117H2.441v-.896Zm11.815 0h1.055v3.659h-1.055V10.45Zm3.443.684.019.016a.69.69 0 0 0-.351.045.756.756 0 0 0-.287.204c-.11.155-.174.336-.189.522h1.545c-.034-.526-.257-.787-.74-.787h.003Zm-5.718.163c-.026 0-.057 0-.083.004a.78.78 0 0 0-.31.053.746.746 0 0 0-.257.189 1.016 1.016 0 0 0-.204.695v.064c-.015.257.057.507.204.711a.634.634 0 0 0 .253.196.638.638 0 0 0 .314.061.644.644 0 0 0 .578-.265c.14-.223.204-.48.189-.74a1.216 1.216 0 0 0-.181-.711.677.677 0 0 0-.503-.257Zm-4.509 1.266a.464.464 0 0 0-.268.102.373.373 0 0 0-.114.276c0 .053.008.106.027.155a.375.375 0 0 0 .087.132.576.576 0 0 0 .397.11v.004a.863.863 0 0 0 .563-.182.573.573 0 0 0 .211-.457v-.14h-.903Z"/></svg>Zapier</span>
+      <span class="mq__i"><svg viewBox="0 0 24 24"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe</span>
+      <span class="mq__i txt">Webhooks</span>
     </div></div>
 
     <!-- STATS -->
     <section class="sec" style="padding-bottom:0" id="work">
       <div class="wrap">
-        <p class="ey rv">By the numbers</p>
-        <h2 class="h2 rv" style="margin-top:14px">Not a demo. A running system.</h2>
+        <p class="ey rv">Where it stands</p>
+        <h2 class="h2 rv" style="margin-top:14px">What I have shipped so far.</h2>
         <dl class="stats">
           <div class="stat rv"><dd data-count="100" data-suffix="+">0</dd><dt>Workflows built</dt></div>
-          <div class="stat rv"><dd data-count="37">0</dd><dt>Running live</dt></div>
+          <div class="stat rv"><dd data-count="37">0</dd><dt>Running in production</dt></div>
           <div class="stat rv"><dd data-count="8">0</dd><dt>System types</dt></div>
           <div class="stat rv"><dd data-count="15" data-suffix="+">0</dd><dt>Integrations wired</dt></div>
         </dl>
       </div>
     </section>
 
-    <!-- PINNED BUILD -->
-    <section class="build" id="build">
-      <div class="build__pin">
+    <!-- BUILD -->
+    <section class="sec build" id="build">
+      <div class="build__inner">
         <div class="build__head wrap">
-          <p class="ey">One real system</p>
-          <h2 class="h2" style="margin-top:12px">Watch it build, then run.</h2>
+          <p class="ey rv">One of them, end to end</p>
+          <h2 class="h2 rv" style="margin-top:12px">How a lead actually moves.</h2>
         </div>
-        <div class="stage" id="stage">
-          <svg class="stage__svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
-            <path id="p0" d="M160,150 C320,150 320,280 480,280" pathLength="1"/>
-            <path id="p1" d="M160,410 C320,410 320,280 480,280" pathLength="1"/>
-            <path id="p2" d="M560,280 C700,280 700,150 840,150" pathLength="1"/>
-            <path id="p3" d="M560,280 L840,280" pathLength="1"/>
-            <path id="p4" d="M560,280 C700,280 700,410 840,410" pathLength="1"/>
-          </svg>
-          <div class="wnode" data-n="0" style="left:16%;top:27%"><span class="k">Capture</span><span class="v">Form</span><span class="glow"></span></div>
-          <div class="wnode" data-n="1" style="left:16%;top:73%"><span class="k">Store</span><span class="v">CRM</span><span class="glow"></span></div>
-          <div class="wnode key" data-n="2" style="left:52%;top:50%"><span class="k">Qualify</span><span class="v">AI agent</span><span class="glow"></span></div>
-          <div class="wnode" data-n="3" style="left:86%;top:27%"><span class="k">Nurture</span><span class="v">Email</span><span class="glow"></span></div>
-          <div class="wnode" data-n="4" style="left:86%;top:50%"><span class="k">Nurture</span><span class="v">SMS</span><span class="glow"></span></div>
-          <div class="wnode" data-n="5" style="left:86%;top:73%"><span class="k">Convert</span><span class="v">Voice · Booked</span><span class="glow"></span></div>
-          <div class="pkt" id="pkt"></div>
+        <div class="xlog" id="xlog">
+          <div class="xlog__bar">
+            <span class="xlog__dot"></span><span class="xlog__dot"></span><span class="xlog__dot"></span>
+            <span class="xlog__title mono">example run &middot; lead-engine &middot; execution 4471</span>
+            <span class="xlog__tag"><i></i>replay</span>
+          </div>
+          <ol class="xlog__rows">
+          <li class="xrow"><span class="xrow__t">09:14:02</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span><span class="xrow__src">Meta Ads</span><span class="xrow__msg">Lead ad submitted</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:02</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></span><span class="xrow__src">n8n</span><span class="xrow__msg">Workflow <code>lead-engine</code> triggered</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:03</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></span><span class="xrow__src">SuiteCRM</span><span class="xrow__msg">Record created, dedupe passed</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:05</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><span class="xrow__src">OpenAI</span><span class="xrow__msg">Scored 82/100, routed to high intent</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:07</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.8 24h13.6c.88 0 1.6-.72 1.6-1.6v-4.8c0-.88-.72-1.6-1.6-1.6H9.6c-.88 0-1.6-.72-1.6-1.6V9.6C8 8.72 7.28 8 6.4 8H1.6C.72 8 0 8.72 0 9.6v13.6c0 .44.36.8.8.8zM23.2 0H9.6C8.72 0 8 .72 8 1.6v4.8C8 7.28 8.72 8 9.6 8h4.8c.88 0 1.6.72 1.6 1.6v4.8c0 .88.72 1.6 1.6 1.6h4.8c.88 0 1.6-.72 1.6-1.6V.8c0-.44-.36-.8-.8-.8Z"/></svg></span><span class="xrow__src">SendGrid</span><span class="xrow__msg">Intro email sent</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">11:14:02<em class="xrow__rel">+2h</em></span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg></span><span class="xrow__src">Twilio</span><span class="xrow__msg">Follow up SMS sent</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:02<em class="xrow__rel">+24h</em></span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.8 24h13.6c.88 0 1.6-.72 1.6-1.6v-4.8c0-.88-.72-1.6-1.6-1.6H9.6c-.88 0-1.6-.72-1.6-1.6V9.6C8 8.72 7.28 8 6.4 8H1.6C.72 8 0 8.72 0 9.6v13.6c0 .44.36.8.8.8zM23.2 0H9.6C8.72 0 8 .72 8 1.6v4.8C8 7.28 8.72 8 9.6 8h4.8c.88 0 1.6.72 1.6 1.6v4.8c0 .88.72 1.6 1.6 1.6h4.8c.88 0 1.6-.72 1.6-1.6V.8c0-.44-.36-.8-.8-.8Z"/></svg></span><span class="xrow__src">SendGrid</span><span class="xrow__msg">Second email sent</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow"><span class="xrow__t">09:14:02<em class="xrow__rel">+48h</em></span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.1 21 3 12.9 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.2 2.2z"/></svg></span><span class="xrow__src">Vapi</span><span class="xrow__msg">Outbound call placed, 1m 42s</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow is-stop"><span class="xrow__t">09:16:44</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="xrow__src">WhatsApp</span><span class="xrow__msg">Reply received, sequence stopped</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          <li class="xrow is-stop"><span class="xrow__t">09:16:45</span><span class="xrow__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></span><span class="xrow__src">SuiteCRM</span><span class="xrow__msg">Status set to booked, handed to a person</span><span class="xrow__ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></li>
+          </ol>
+          <div class="xlog__caret"><span>$ tail -f lead-engine.log</span><b></b></div>
         </div>
-        <p class="build__log" id="blog">Scroll to run the pipeline</p>
+        <p class="xlog__note">An example run, reconstructed for this page. Not live telemetry.</p>
       </div>
     </section>
 
@@ -341,16 +429,16 @@
     <section class="sec">
       <div class="wrap">
         <p class="ey rv">What I build</p>
-        <h2 class="h2 rv" style="margin-top:14px">Eight kinds of systems.</h2>
+        <h2 class="h2 rv" style="margin-top:14px">The eight kinds I build most.</h2>
         <div class="caps">
-          <article class="cap rv"><span class="n">31</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg></div><h3>AI lead engagement</h3><p>Capture a lead, then chase it across email, SMS and voice at set intervals, hands off.</p></article>
-          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div><h3>CRM automation</h3><p>SuiteCRM pulled, pushed and routed by status. Records sync themselves, duplicates handled.</p></article>
-          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 019 9c0 4-3 7-9 9-6-2-9-5-9-9a9 9 0 019-9z"/><circle cx="12" cy="11" r="3"/></svg></div><h3>RAG chatbots</h3><p>Assistants grounded in your docs with GPT, Gemini and Cohere reranking. Accurate, not guessed.</p></article>
-          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>AI email agents</h3><p>Agents that read replies, work out intent, then answer or route straight from the inbox.</p></article>
-          <article class="cap rv"><span class="n">8</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.6 3 .6 3 .1 4.1L8 9.6a16 16 0 006 6l1.2-1.1c1-.5 1-.5 4.1.1A2 2 0 0122 16.9z"/></svg></div><h3>Voice AI calling</h3><p>Voice agents that call, hold the conversation, log the outcome and book the next step.</p></article>
-          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div><h3>Form to response</h3><p>A submit lands in the CRM and fires an instant, personalised reply before the lead cools.</p></article>
-          <article class="cap rv"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>SMS systems</h3><p>Text sequences timed to land at the right moment, for audiences that answer a phone first.</p></article>
-          <article class="cap rv"><span class="n">4</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Meta Ads lead flows</h3><p>Lead form ads flow straight into the pipeline, no export, no lead left in a dashboard.</p></article>
+          <article class="cap rv"><span class="n">31</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg></div><h3>AI lead engagement</h3><p>A lead comes in and gets chased on a schedule: email, then SMS, then a call. It stops the moment someone replies.</p></article>
+          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div><h3>CRM automation</h3><p>SuiteCRM records pulled, pushed and routed by status. Duplicates get merged before they reach anyone.</p></article>
+          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 019 9c0 4-3 7-9 9-6-2-9-5-9-9a9 9 0 019-9z"/><circle cx="12" cy="11" r="3"/></svg></div><h3>RAG chatbots</h3><p>Assistants that answer from your own documents. GPT or Gemini writes the answer, Cohere reranks what it reads first.</p></article>
+          <article class="cap rv"><span class="n">9</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>AI email agents</h3><p>An agent reads the reply, works out what it is asking for, then answers it or hands the thread to a person.</p></article>
+          <article class="cap rv"><span class="n">8</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.6 3 .6 3 .1 4.1L8 9.6a16 16 0 006 6l1.2-1.1c1-.5 1-.5 4.1.1A2 2 0 0122 16.9z"/></svg></div><h3>Voice AI calling</h3><p>Vapi agents that call the lead, hold a real conversation, write the outcome back to the CRM and book the callback.</p></article>
+          <article class="cap rv"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div><h3>Form to response</h3><p>The form writes to the CRM, then sends a reply built from what they actually typed. Usually out within a few seconds.</p></article>
+          <article class="cap rv"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>SMS systems</h3><p>Text sequences for the clients whose leads answer a phone long before they answer an inbox.</p></article>
+          <article class="cap rv"><span class="n">4</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Meta Ads lead flows</h3><p>Lead ads come through the API into the same pipeline, so nothing sits in Ads Manager waiting on a CSV export.</p></article>
         </div>
       </div>
     </section>
@@ -365,31 +453,31 @@
       </div>
     </section>
 
-    <!-- CASES horizontal -->
+    <!-- CASES -->
     <section class="sec cases" id="cases">
-      <div class="wrap" style="margin-bottom:var(--s5)">
+      <div class="wrap">
         <p class="ey rv">Systems I have built</p>
-        <h2 class="h2 rv" style="margin-top:14px">Real builds, named by what they do.</h2>
-        <p class="sub rv">Client names kept private. Drag or scroll across.</p>
-      </div>
-      <div class="cases__track" id="casetrack">
-        <article class="case"><span class="case__tag">Lead engine</span><h3>Multi channel follow up</h3><p>Leads land in the CRM, get scored by an AI agent, then move through staged email, SMS and voice follow ups. It pauses the moment someone replies and hands over to a person.</p><div class="case__built"><span><b>Built</b> form capture · CRM · staged follow ups · reply listener</span><span><b>Scale</b> 31 follow up flows</span></div></article>
-        <article class="case"><span class="case__tag">AI inbox</span><h3>Email agent + knowledge base</h3><p>An agent reads inbound email, understands intent and either answers from a grounded knowledge base or routes the thread. Built on GPT and Gemini with Cohere reranking.</p><div class="case__built"><span><b>Built</b> reply listener · RAG knowledge base · routing</span><span><b>Stack</b> GPT-4o · Gemini 2.5 · Cohere</span></div></article>
-        <article class="case"><span class="case__tag">Voice AI</span><h3>AI caller and booker</h3><p>A voice agent calls new leads, holds a real conversation, writes the outcome back to the CRM and books a callback. A rolling dialer works the list; a post call handler files every result.</p><div class="case__built"><span><b>Built</b> dialer · call handler · CRM write back · booking</span><span><b>Stack</b> Vapi · SuiteCRM · webhooks</span></div></article>
-        <article class="case"><span class="case__tag">Ingest</span><h3>Ad + form intake</h3><p>Meta lead ads and site forms flow straight into the pipeline, deduped and routed, so a new lead is in follow up within seconds of filling the form.</p><div class="case__built"><span><b>Built</b> Meta Ads intake · form capture · dedupe · routing</span><span><b>Scale</b> 10 form flows · 4 ad flows</span></div></article>
+        <h2 class="h2 rv" style="margin-top:14px">Four I can describe.</h2>
+        <p class="sub rv">Client names left out. These are the ones I get asked about most.</p>
+        <div class="cases__grid">
+          <article class="case rv"><span class="case__tag">Lead engine</span><h3>Multi channel follow up</h3><p>Leads land in the CRM and an AI agent scores them, then they move through staged email, SMS and voice follow ups. The sequence stops the moment someone replies and hands the thread to a person.</p><div class="case__built"><span><b>Built</b> form capture · CRM · staged follow ups · reply listener</span><span><b>Scale</b> 31 follow up flows</span></div></article>
+          <article class="case rv"><span class="case__tag">AI inbox</span><h3>Email agent and knowledge base</h3><p>An agent reads inbound email, works out what it is asking for, then either answers from a grounded knowledge base or routes the thread. I run GPT and Gemini for the writing and Cohere to rerank the retrieved chunks.</p><div class="case__built"><span><b>Built</b> reply listener · RAG knowledge base · routing</span><span><b>Stack</b> GPT-4o · Gemini 2.5 · Cohere</span></div></article>
+          <article class="case rv"><span class="case__tag">Voice AI</span><h3>AI caller and booker</h3><p>A voice agent calls new leads, holds the conversation, writes the outcome back to the CRM and books a callback. A rolling dialer works through the list and a post call handler files every result.</p><div class="case__built"><span><b>Built</b> dialer · call handler · CRM write back · booking</span><span><b>Stack</b> Vapi · SuiteCRM · webhooks</span></div></article>
+          <article class="case rv"><span class="case__tag">Ingest</span><h3>Ad and form intake</h3><p>Meta lead ads and site forms come straight into the pipeline, deduped and routed on the way in, so a new lead is in follow up within seconds of the form being filled.</p><div class="case__built"><span><b>Built</b> Meta Ads intake · form capture · dedupe · routing</span><span><b>Scale</b> 10 form flows · 4 ad flows</span></div></article>
+        </div>
       </div>
     </section>
 
     <!-- FAQ -->
     <section class="sec" id="faq">
       <div class="wrap">
-        <p class="ey rv" style="text-align:center;justify-content:center;display:flex">Good questions</p>
-        <h2 class="h2 rv" style="text-align:center;margin:14px 0 var(--s5)">Before you ask.</h2>
+        <p class="ey rv" style="text-align:center;justify-content:center;display:flex">Questions I get</p>
+        <h2 class="h2 rv" style="text-align:center;margin:14px 0 var(--s5)">Things people ask me.</h2>
         <div class="faq">
-          <details class="rv"><summary>Why automation and not just a script or a cron job?<i></i></summary><p>A script breaks silently. These systems store every lead first, retry failed steps, log each attempt and show exactly where something stopped. You get the result and a trail, not a black box.</p></details>
-          <details class="rv"><summary>What happens when a step fails?<i></i></summary><p>The lead is saved before any send runs, so nothing is lost. Failed deliveries retry with backoff and the exact reason is logged on the record. Quiet failure is the thing these are built to prevent.</p></details>
-          <details class="rv"><summary>Will this replace my team?<i></i></summary><p>No. Automation does the chasing and the admin. The moment a lead replies, it stops and hands over to a person. Your team spends time on real conversations.</p></details>
-          <details class="rv"><summary>Can you work with the tools I already use?<i></i></summary><p>Most likely yes. If a tool has an API or a webhook it can be wired in. I have already connected CRMs, Gmail, Sheets, checkouts, WhatsApp, SMS, voice and the major AI models.</p></details>
+          <details class="rv"><summary>Why automation instead of a script or a cron job?<i></i></summary><p>A cron job fails quietly and you find out a week later. I write the lead to the database before any send runs, retry failed steps with backoff, and log every attempt against the record. When something breaks you can see which step it was and why.</p></details>
+          <details class="rv"><summary>What happens when a step fails?<i></i></summary><p>Nothing is lost, because the lead is stored before anything tries to send. Deliveries retry with backoff and the reason gets written onto the record. I would rather a step fail loudly than skip quietly.</p></details>
+          <details class="rv"><summary>Will this replace my team?<i></i></summary><p>No. It does the chasing and the data entry. The moment a lead replies the sequence stops and a person takes over, so your team spends its time on the conversations worth having.</p></details>
+          <details class="rv"><summary>Can you work with the tools I already use?<i></i></summary><p>Usually. If it has an API or a webhook I can wire it in. So far that has included SuiteCRM, Gmail, Google Sheets, WhatsApp, Twilio, Meta Ads, Vapi and the main AI models.</p></details>
         </div>
       </div>
     </section>
@@ -398,7 +486,7 @@
     <section class="sec contact">
       <div class="wrap">
         <p class="ey rv" style="justify-content:center;display:inline-flex">Rabta karein</p>
-        <h2 class="h2 rv">Have a process that should run itself?</h2>
+        <h2 class="h2 rv">Have a process that should be running itself?</h2>
         <div class="btns rv">
           <a class="btn btn--ink" href="https://wa.me/923329593441?text=Hi%20Zain%2C%20I%20want%20to%20automate%20a%20process" target="_blank" rel="noopener" data-fill><span class="btn__fill"></span><svg class="btn__wa" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.29-1.66-.59-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>Message me on WhatsApp</span></a>
           <a class="btn btn--line" href="https://zainiphpdev.github.io/" data-fill><span class="btn__fill"></span><span>See full portfolio</span></a>
@@ -411,19 +499,16 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
   (function(){
     var root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-    function cvar(n){return getComputedStyle(root).getPropertyValue(n).trim();}
 
     /* theme */
     var meta=$('meta[name="theme-color"]');
     function syncTheme(){var dark=root.getAttribute('data-theme')==='dark';
-      if(meta)meta.setAttribute('content',dark?'#121110':'#F5F4F0');
-      if(window.__setGLColors)window.__setGLColors();}
+      if(meta)meta.setAttribute('content',dark?'#121110':'#F5F4F0');}
     syncTheme();
     $$('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){
       var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
@@ -447,68 +532,12 @@
     if(window.Lenis && !reduced){
       lenis=new Lenis({duration:1.1,smoothWheel:true});
       if(hasGSAP){lenis.on('scroll',function(){ScrollTrigger.update()});gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
-      else{function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}
+      else{(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);}
     }
     $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
       var id=a.getAttribute('href');if(id.length<2)return;var t=$(id);if(!t)return;e.preventDefault();
       if(lenis)lenis.scrollTo(t,{offset:-20});else t.scrollIntoView({behavior:'smooth'});
     })});
-
-    /* ---------- three.js particle node network ---------- */
-    (function(){
-      var canvas=$('#gl'); if(!canvas||!window.THREE||reduced) return;
-      var hero=$('.hero');
-      var renderer,scene,camera,points,lines,pktMesh,raf2,mouse={x:0,y:0},tmouse={x:0,y:0};
-      try{ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true}); }catch(e){ return; }
-      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-      scene=new THREE.Scene();
-      camera=new THREE.PerspectiveCamera(60,1,.1,100); camera.position.z=26;
-      var N=90, R=22, pos=new Float32Array(N*3), vel=[];
-      for(var i=0;i<N;i++){var x=(Math.random()-.5)*R*1.7,y=(Math.random()-.5)*R,z=(Math.random()-.5)*10;
-        pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;vel.push({x:(Math.random()-.5)*.01,y:(Math.random()-.5)*.01,z:(Math.random()-.5)*.006});}
-      var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      var pMat=new THREE.PointsMaterial({size:.34,transparent:true,opacity:.9}); points=new THREE.Points(pg,pMat); scene.add(points);
-      var lgeo=new THREE.BufferGeometry(); var lpos=new Float32Array(N*N*3); lgeo.setAttribute('position',new THREE.BufferAttribute(lpos,3));
-      var lMat=new THREE.LineBasicMaterial({transparent:true,opacity:.22}); lines=new THREE.LineSegments(lgeo,lMat); scene.add(lines);
-      var pk=new THREE.SphereGeometry(.32,10,10); var pkMat=new THREE.MeshBasicMaterial(); pktMesh=new THREE.Mesh(pk,pkMat); scene.add(pktMesh);
-      var edges=[];
-      window.__setGLColors=function(){ var ac=new THREE.Color(cvar('--accent')); var ln=new THREE.Color(cvar('--line-strong'));
-        pMat.color=ac; lMat.color=ln; pkMat.color=ac; };
-      window.__setGLColors();
-      function size(){var r=hero.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
-      size(); addEventListener('resize',size);
-      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tmouse.x=((e.clientX-r.left)/r.width-.5)*2;tmouse.y=((e.clientY-r.top)/r.height-.5)*2;});
-      var pkEdge=0,pkT=0;
-      function pick(){ var tries=0; while(tries++<30){var a=(Math.random()*N)|0,b=(Math.random()*N)|0;if(a===b)continue;
-        var dx=pos[a*3]-pos[b*3],dy=pos[a*3+1]-pos[b*3+1],dz=pos[a*3+2]-pos[b*3+2];if(dx*dx+dy*dy+dz*dz<40){return[a,b];}} return[0,1]; }
-      var curEdge=pick();
-      function frame(){
-        for(var i=0;i<N;i++){pos[i*3]+=vel[i].x;pos[i*3+1]+=vel[i].y;pos[i*3+2]+=vel[i].z;
-          if(pos[i*3]>R*.95||pos[i*3]<-R*.95)vel[i].x*=-1; if(pos[i*3+1]>R*.6||pos[i*3+1]<-R*.6)vel[i].y*=-1; if(pos[i*3+2]>6||pos[i*3+2]<-6)vel[i].z*=-1;}
-        pg.attributes.position.needsUpdate=true;
-        var k=0; for(var a=0;a<N;a++){for(var b=a+1;b<N;b++){var dx=pos[a*3]-pos[b*3],dy=pos[a*3+1]-pos[b*3+1],dz=pos[a*3+2]-pos[b*3+2];
-          var d2=dx*dx+dy*dy+dz*dz; if(d2<26){lpos[k++]=pos[a*3];lpos[k++]=pos[a*3+1];lpos[k++]=pos[a*3+2];lpos[k++]=pos[b*3];lpos[k++]=pos[b*3+1];lpos[k++]=pos[b*3+2];}}}
-        for(var z=k;z<lpos.length;z++)lpos[z]=0; lgeo.setDrawRange(0,k/3); lgeo.attributes.position.needsUpdate=true;
-        pkT+=.02; if(pkT>=1){pkT=0;curEdge=pick();}
-        var ea=curEdge[0],eb=curEdge[1],tt=pkT;
-        pktMesh.position.set(pos[ea*3]+(pos[eb*3]-pos[ea*3])*tt,pos[ea*3+1]+(pos[eb*3+1]-pos[ea*3+1])*tt,pos[ea*3+2]+(pos[eb*3+2]-pos[ea*3+2])*tt);
-        mouse.x+=(tmouse.x-mouse.x)*.05;mouse.y+=(tmouse.y-mouse.y)*.05;
-        points.rotation.y=lines.rotation.y=mouse.x*.3; points.rotation.x=lines.rotation.x=mouse.y*.2;
-        pktMesh.rotation.copy(points.rotation);
-        camera.position.x=mouse.x*3; camera.position.y=-mouse.y*2; camera.lookAt(0,0,0);
-        renderer.render(scene,camera); raf2=requestAnimationFrame(frame);
-      }
-      frame();
-      new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){if(!raf2)frame();} else {cancelAnimationFrame(raf2);raf2=null;} })}).observe(hero);
-    })();
-
-    /* tool-icon parallax (works with or without gsap) */
-    (function(){ var hero=$('.hero'), tis=$$('.ti'); if(!hero||!tis.length||reduced)return;
-      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-        var mx=((e.clientX-r.left)/r.width-.5)*2, my=((e.clientY-r.top)/r.height-.5)*2;
-        tis.forEach(function(t){var d=+t.dataset.d||16; t.style.transform='translate('+(mx*d)+'px,'+(my*d)+'px)';});});
-      hero.addEventListener('pointerleave',function(){tis.forEach(function(t){t.style.transform='';});});
-    })();
 
     if(!hasGSAP){ $$('[data-count]').forEach(function(d){d.textContent=d.dataset.count+(d.dataset.suffix||'');}); return; }
     gsap.registerPlugin(ScrollTrigger);
@@ -516,11 +545,82 @@
     /* hero headline reveal */
     gsap.set('.hero h1 .w',{yPercent:110});
     gsap.to('.hero h1 .w',{yPercent:0,duration:1.1,ease:'power4.out',stagger:.09,delay:.15});
-    gsap.from('.hero__status,.hero__sub,.hero__cta',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
+    gsap.from('.hero__sub,.hero__cta',{y:22,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
+
+    /* ---------- live workflow graph ---------- */
+    (function(){
+      var g=$('#graph'); if(!g || innerWidth<=980) return;
+      var nodes=$$('.fg__n',g), edges=$$('.fg__edge',g), pkts=$$('.fg__pkt',g);
+      if(!nodes.length) return;
+
+      /* entrance: edges draw, cards land */
+      edges.forEach(function(p){var L=p.getTotalLength();
+        gsap.set(p,{strokeDasharray:L,strokeDashoffset:L});});
+      gsap.set('.fg__ns',{transformOrigin:'center center'});
+      gsap.from('.fg__ns',{scale:.5,opacity:0,duration:.8,ease:'back.out(1.6)',stagger:.07,delay:.45});
+      gsap.to(edges,{strokeDashoffset:0,duration:.9,ease:'power2.inOut',stagger:.08,delay:.75});
+
+      if(reduced){gsap.set(edges,{strokeDashoffset:0});return;}
+
+      /* each node breathes on its own clock */
+      nodes.forEach(function(n,i){
+        gsap.to($('.fg__ns',n),{y:(i%2?1:-1)*(3+Math.random()*4),duration:3.2+Math.random()*2.2,
+          ease:'sine.inOut',yoyo:true,repeat:-1,delay:Math.random()*1.6});
+      });
+
+      function pulse(n){
+        var ring=$('.fg__ring',n), card=$('.fg__ns',n);
+        gsap.fromTo(ring,{opacity:.6,scale:.94},{opacity:0,scale:1.1,duration:.75,ease:'power2.out',transformOrigin:'center center'});
+        gsap.fromTo(card,{scale:1},{scale:1.05,duration:.16,yoyo:true,repeat:1,ease:'power2.out'});
+      }
+      function travel(pkt,path,dur,done){
+        var len=path.getTotalLength(), o={t:0};
+        path.classList.add('is-live');
+        gsap.set(pkt,{opacity:1});
+        gsap.to(o,{t:1,duration:dur,ease:'none',onUpdate:function(){
+          var pt=path.getPointAtLength(o.t*len);
+          pkt.setAttribute('cx',pt.x); pkt.setAttribute('cy',pt.y);
+        },onComplete:function(){ path.classList.remove('is-live'); if(done)done(); }});
+      }
+
+      var ins=['#e0','#e1','#e2'], outs=['#e4','#e5','#e6'], hub=$('#e3');
+      function lane(pkt,delay){
+        function step(){
+          var i=(Math.random()*3)|0;
+          travel(pkt,$(ins[i],g),1.15,function(){
+            pulse(nodes[3]);
+            travel(pkt,hub,.5,function(){
+              pulse(nodes[4]);
+              var o=(Math.random()*3)|0;
+              travel(pkt,$(outs[o],g),1.15,function(){
+                pulse(nodes[5+o]);
+                gsap.to(pkt,{opacity:0,duration:.3,onComplete:function(){
+                  gsap.delayedCall(.4+Math.random()*1.5,step);
+                }});
+              });
+            });
+          });
+        }
+        gsap.delayedCall(delay,step);
+      }
+      pkts.forEach(function(p,i){lane(p,2.4+i*1.5);});
+
+      /* pointer parallax on the whole graph */
+      var hero=$('.hero');
+      var qx=gsap.quickTo(g,'x',{duration:.9,ease:'power3'}),
+          qy=gsap.quickTo(g,'y',{duration:.9,ease:'power3'});
+      hero.addEventListener('pointermove',function(e){
+        var r=hero.getBoundingClientRect();
+        qx((((e.clientX-r.left)/r.width)-.5)*-26);
+        qy((((e.clientY-r.top)/r.height)-.5)*-18);
+      });
+      gsap.to(g,{yPercent:10,ease:'none',
+        scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.5}});
+    })();
 
     /* generic reveals */
     $$('.rv').forEach(function(el){
-      gsap.to(el,{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%'}});
+      gsap.to(el,{y:0,opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
     });
 
     /* count up */
@@ -531,53 +631,38 @@
 
     /* marquee loop */
     var mq=$('#mq'); if(mq){ mq.innerHTML+=mq.innerHTML; var w=mq.scrollWidth/2;
-      gsap.to(mq,{x:-w,duration:28,ease:'none',repeat:-1,modifiers:{x:function(x){return (parseFloat(x)%w)+'px';}}}); }
+      gsap.to(mq,{x:-w,duration:42,ease:'none',repeat:-1,modifiers:{x:function(x){return (parseFloat(x)%w)+'px';}}}); }
 
     /* magnetic + tilt cards */
     $$('.cap').forEach(function(c){
       c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
         c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
-        gsap.to(c,{rotateY:(px-.5)*10,rotateX:(.5-py)*10,duration:.5,ease:'power2.out',transformPerspective:700});});
+        gsap.to(c,{rotateY:(px-.5)*8,rotateX:(.5-py)*8,duration:.5,ease:'power2.out',transformPerspective:700});});
       c.addEventListener('pointerleave',function(){gsap.to(c,{rotateX:0,rotateY:0,duration:.6,ease:'power3.out'});});
     });
 
-    /* AUTO-RUNNING BUILD timeline (loops while in view, no scroll scrub) */
-    var stage=$('#stage');
-    if(stage){
-      var paths=['#p0','#p1','#p2','#p3','#p4'].map(function(s){return $(s)});
-      var pkt=$('#pkt'), blog=$('#blog');
-      function logline(t){blog.innerHTML=t;}
-      var tl=gsap.timeline({repeat:-1,repeatDelay:1.4,paused:true});
-      tl.set('.wnode',{xPercent:-50,yPercent:-50,scale:0,opacity:0})
-        .set('.wnode .glow',{opacity:0})
-        .set(paths,{strokeDasharray:1,strokeDashoffset:1})
-        .set(pkt,{left:'16%',top:'27%',opacity:0})
-        .call(function(){logline('Lead captured, stored in the CRM')})
-        .to('.wnode[data-n="0"],.wnode[data-n="1"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)',stagger:.14})
-        .to('#p0,#p1',{strokeDashoffset:0,duration:.5,ease:'power1.inOut'},'-=.15')
-        .call(function(){logline('AI agent scores the intent')})
-        .to('.wnode[data-n="2"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)'})
-        .to('.wnode[data-n="2"] .glow',{opacity:1,duration:.4},'<')
-        .to('#p2,#p3,#p4',{strokeDashoffset:0,duration:.5,ease:'power1.inOut'})
-        .call(function(){logline('Follow ups sent at <b>2h</b>, <b>24h</b>, <b>48h</b>')})
-        .to('.wnode[data-n="3"],.wnode[data-n="4"],.wnode[data-n="5"]',{scale:1,opacity:1,duration:.55,ease:'back.out(1.7)',stagger:.12})
-        .to(pkt,{opacity:1,duration:.2})
-        .call(function(){logline('Lead flows into the agent')})
-        .to(pkt,{left:'52%',top:'50%',duration:.7,ease:'power1.inOut'})
-        .call(function(){logline('Email, SMS, then a call go out')})
-        .to(pkt,{left:'86%',top:'27%',duration:.7,ease:'power1.inOut'})
-        .to('.wnode[data-n="5"] .glow',{opacity:1,duration:.4})
-        .call(function(){logline('<b>Reply detected. Call booked.</b>')})
-        .to(pkt,{opacity:0,duration:.3,delay:.5});
-      ScrollTrigger.create({trigger:'.build',start:'top 75%',end:'bottom 25%',
-        onEnter:function(){tl.play()},onEnterBack:function(){tl.play()},
-        onLeave:function(){tl.pause()},onLeaveBack:function(){tl.pause()}});
-    }
+    /* execution log: types itself out whenever the section is on screen */
+    (function(){
+      var xlog=$('#xlog'); if(!xlog) return;
+      var rows=$$('.xrow',xlog);
+      if(reduced){ gsap.set(rows,{opacity:1}); return; }
+      gsap.set(rows,{opacity:0});
+      var xtl=gsap.timeline({paused:true,repeat:-1,repeatDelay:2.6});
+      rows.forEach(function(r,i){
+        var at=i*.4;
+        xtl.fromTo(r,{opacity:0,x:-12},{opacity:1,x:0,duration:.34,ease:'power2.out'},at);
+        var ok=$('.xrow__ok',r);
+        if(ok) xtl.fromTo(ok,{scale:0,opacity:0},{scale:1,opacity:1,duration:.26,
+          ease:'back.out(2.2)',transformOrigin:'center center'},at+.22);
+      });
+      ScrollTrigger.create({trigger:'.build',start:'top 78%',end:'bottom 22%',
+        onEnter:function(){xtl.play()},onEnterBack:function(){xtl.play()},
+        onLeave:function(){xtl.pause()},onLeaveBack:function(){xtl.pause()}});
+    })();
 
     ScrollTrigger.refresh();
   })();
   </script>
-
   <!-- ===== Workflow gallery (anonymized n8n canvas recreations) ===== -->
   <script>
   (function(){
