@@ -122,7 +122,7 @@
     document.body.style.overflow = 'hidden';
     const wordEl = $('[data-loader-word]', loader);
     const path = $('[data-loader-path]', loader);
-    const words = ['Hello', 'Assalam o Alaikum', 'Bonjour', 'Hola', 'Ciao', 'Hallo', 'Merhaba', 'مرحبا'];
+    const words = ['Hello', 'Bonjour', 'Hola', 'Ciao', 'Hallo', 'Merhaba'];
     let i = 0;
     const lift = () => {
       loader.classList.add('is-leaving');
