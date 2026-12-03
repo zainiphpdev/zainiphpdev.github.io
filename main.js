@@ -250,10 +250,10 @@
   const rotWords = $$('.rotator__word', rotator);
   const proof = $('[data-rotator-proof]');
   const proofs = [
-    'Mikab Advertisers runs its bookings, invoices and payments on a Laravel 11 app I built.',
-    "I'm rebuilding an old SuiteCRM in Laravel 11 so it can be sold to other firms as SaaS.",
-    'My n8n workflows move leads from landing pages into the CRM and send the follow up messages.',
-    'RealtyX adds a custom projects section to a WordPress real estate site, with admin approval on every listing.'
+    'Mikab Advertisers runs its billboard bookings and invoicing on a Laravel 11 app I built.',
+    'VoxBridge, my SuiteCRM module, adds click to call and call logging over Asterisk.',
+    'My n8n voice agent calls new leads, logs the result and updates the CRM.',
+    'RivetForm is a free WordPress form plugin I wrote from scratch, with a lead inbox built in.'
   ];
   let wordIndex = 0, heroVisible = true;
   const hero = $('.hero');
@@ -284,7 +284,7 @@
 
   /* Tagline words light up as they pass a line */
   const tagline = $('[data-tagline]');
-  const accentWords = new Set(['jobs', 'other', 'developers', 'avoid,']);
+  const accentWords = new Set(['already', 'using,']);
   tagline.innerHTML = tagline.textContent.trim().split(/\s+/)
     .map(w => `<span class="w${accentWords.has(w) ? ' accent' : ''}">${w}</span>`).join(' ');
   const taglineWords = $$('.w', tagline);

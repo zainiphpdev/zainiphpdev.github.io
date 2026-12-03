@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zainiphpdev.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Syed Zain Ul Abedin, Laravel and CRM developer">
-  <meta property="og:description" content="Laravel platforms, CRM systems and automations that keep running after launch.">
+  <meta property="og:description" content="PHP developer in Peshawar. I build Laravel apps, CRM modules, WordPress plugins and n8n automations.">
   <meta property="og:url" content="https://zainiphpdev.github.io/">
   <meta property="og:site_name" content="Syed Zain Ul Abedin">
   <meta property="og:image" content="https://zainiphpdev.github.io/assets/img/share.jpg">
@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=20261126">
+  <link rel="stylesheet" href="styles.css?v=20261203">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Syed Zain Ul Abedin","jobTitle":"PHP Full Stack Developer","address":{"@type":"PostalAddress","addressLocality":"Peshawar","addressCountry":"PK"},"email":"mailto:zainiphpdev@gmail.com","url":"https://zainiphpdev.github.io/","sameAs":["https://www.linkedin.com/in/zainiphpdev","https://github.com/zainiphpdev"]}
   </script>
@@ -104,22 +104,20 @@
 
           <h1 class="hero__title">
             <span class="mask"><span class="line intro-line" style="--d:1">I build</span></span>
-            <span class="mask"><span class="line intro-line rotator" style="--d:2" data-rotator aria-label="Laravel platforms, CRM systems, n8n automations, WordPress sites">
+            <span class="mask"><span class="line intro-line rotator" style="--d:2" data-rotator aria-label="Laravel platforms, CRM systems, n8n automations, WordPress plugins">
               <span class="rotator__word is-active" aria-hidden="true">Laravel platforms</span>
               <span class="rotator__word" aria-hidden="true">CRM systems</span>
               <span class="rotator__word" aria-hidden="true">n8n automations</span>
-              <span class="rotator__word" aria-hidden="true">WordPress sites</span>
+              <span class="rotator__word" aria-hidden="true">WordPress plugins</span>
             </span></span>
-            <span class="mask"><span class="line intro-line" style="--d:3">that keep running</span></span>
-            <span class="mask"><span class="line intro-line" style="--d:4">after launch.</span></span>
           </h1>
 
           <p class="hero__sub body-3 intro" style="--d:5">
-            I'm Syed Zain Ul Abedin, a PHP full stack developer based in Peshawar, Pakistan. I've spent 3+ years building Laravel apps, CRM systems and the automations that connect them.
+            I'm Syed Zain Ul Abedin, a PHP developer in Peshawar, Pakistan, with 3+ years of full time work. Right now I'm rebuilding a SuiteCRM in Laravel 11 and running the n8n automations around it.
           </p>
 
           <p class="hero__proof body-6 intro" style="--d:6" aria-live="polite" data-rotator-proof>
-            Mikab Advertisers runs its bookings, invoices and payments on a Laravel 11 app I built.
+            Mikab Advertisers runs its billboard bookings and invoicing on a Laravel 11 app I built.
           </p>
 
           <div class="hero__actions intro" style="--d:7">
@@ -248,7 +246,7 @@
         <header class="section__head">
           <p class="label caption-4 reveal">Selected work</p>
           <h2 class="section__title" data-split>Projects I've built</h2>
-          <p class="section__sub body-3 reveal">A few recent projects. Most client work is private, so only two of these link out.</p>
+          <p class="section__sub body-3 reveal">Client work is mostly private, so only some of these link out.</p>
         </header>
 
         <div class="work">
@@ -263,17 +261,50 @@
           </article>
 
           <article class="card work__item reveal" style="--i:1">
+            <a class="card__link" href="automation/" aria-label="Automation systems, open the page"></a>
+            <div class="thumb tile--auto" aria-hidden="true"><div class="mock mock--flow" data-tilt><i></i><i></i><i></i><i></i></div></div>
+            <div class="work__body">
+              <p class="work__kind caption-4">n8n automation <svg class="work__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></p>
+              <h3 class="heading-5">Automation systems</h3>
+              <p class="body-6 muted">The n8n work I run in production, including an AI voice agent that calls new leads and email agents that reply from a knowledge base. The page shows real workflows with client names removed.</p>
+              <ul class="tags caption-4"><li>n8n</li><li>OpenAI</li><li>Postgres</li><li>Webhooks</li></ul>
+            </div>
+          </article>
+
+          <article class="card work__item reveal" style="--i:2">
+            <a class="card__link" href="voxbridge/" aria-label="VoxBridge, open the product page"></a>
+            <div class="thumb tile--vox" aria-hidden="true"><div class="mock mock--call" data-tilt><i></i><i></i><i></i><i></i><b></b><b></b></div></div>
+            <div class="work__body">
+              <p class="work__kind caption-4">SuiteCRM module <svg class="work__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></p>
+              <h3 class="heading-5">VoxBridge</h3>
+              <p class="body-6 muted">My own SuiteCRM module, listed on the SuiteCRM Store. It adds click to call, a caller popup and automatic call logging, using Asterisk desk phones or a WebRTC phone in the browser.</p>
+              <ul class="tags caption-4"><li>SuiteCRM</li><li>PHP</li><li>Asterisk</li><li>WebRTC</li></ul>
+            </div>
+          </article>
+
+          <article class="card work__item work__item--wide reveal" style="--i:3">
+            <a class="card__link" href="rivetform/" aria-label="RivetForm, open the plugin page"></a>
+            <div class="thumb tile--rivet" aria-hidden="true"><div class="mock mock--form" data-tilt><i></i><i></i><i></i><i></i><b></b></div></div>
+            <div class="work__body">
+              <p class="work__kind caption-4">WordPress plugin <svg class="work__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></p>
+              <h3 class="heading-5">RivetForm</h3>
+              <p class="body-6 muted">A free form plugin I wrote from scratch as an alternative to Contact Form 7. Each entry is saved to its own table before any email or webhook runs, and a lead inbox flags duplicates and keeps half finished entries. It's on its way to WordPress.org.</p>
+              <ul class="tags caption-4"><li>WordPress</li><li>PHP</li><li>Stripe</li><li>Webhooks</li></ul>
+            </div>
+          </article>
+
+          <article class="card work__item work__item--wide reveal" style="--i:4">
             <a class="card__link" href="https://mikabadvertisers.com" target="_blank" rel="noopener" aria-label="Mikab Advertisers, open the live site"></a>
             <div class="thumb tile--mikab" aria-hidden="true"><div class="mock mock--dash" data-tilt><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
             <div class="work__body">
               <p class="work__kind caption-4">Operations platform <svg class="work__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></p>
               <h3 class="heading-5">Mikab Advertisers</h3>
-              <p class="body-6 muted">One app runs the whole billboard business, from the first booking to the final payment. Sales, printing and finance each have their own dashboard.</p>
+              <p class="body-6 muted">A Laravel app that runs a billboard company's bookings, purchase orders, invoices and payments. Sales, printing and finance each get their own dashboard.</p>
               <ul class="tags caption-4"><li>Laravel 11</li><li>Filament 3</li><li>Livewire 3</li><li>DomPDF</li></ul>
             </div>
           </article>
 
-          <article class="card work__item reveal" style="--i:2">
+          <article class="card work__item reveal" style="--i:5">
             <div class="thumb tile--tdco" aria-hidden="true"><div class="mock mock--chat" data-tilt><i></i><i></i><i></i><i></i></div></div>
             <div class="work__body">
               <p class="work__kind caption-4">AI automation</p>
@@ -283,7 +314,7 @@
             </div>
           </article>
 
-          <article class="card work__item work__item--wide reveal" style="--i:3">
+          <article class="card work__item work__item--full reveal" style="--i:6">
             <a class="card__link" href="https://github.com/zainiphpdev/realtyx-main" target="_blank" rel="noopener" aria-label="RealtyX, open the code on GitHub"></a>
             <div class="thumb tile--realtyx" aria-hidden="true"><div class="mock mock--cards" data-tilt><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
             <div class="work__body">
@@ -302,7 +333,7 @@
     <!-- TAGLINE -->
     <section class="tagline" aria-label="How I think about work">
       <div class="container">
-        <p class="tagline__text" data-tagline>I like the jobs other developers avoid, such as moving a live CRM to a new server or rebuilding an old system while people still use it.</p>
+        <p class="tagline__text" data-tagline>A lot of my work is on systems people are already using, like moving a CRM to a new server or rebuilding one while the team keeps working in it.</p>
       </div>
     </section>
 
@@ -352,6 +383,7 @@
               <li class="tool pop"><span class="tool__icon tool__icon--mono caption-3">Su</span><span class="body-5">SuiteCRM</span></li>
               <li class="tool pop"><span class="tool__icon tool__icon--mono caption-3">Sg</span><span class="body-5">SugarCRM</span></li>
               <li class="tool pop"><span class="tool__icon tool__icon--mono caption-3">Pf</span><span class="body-5">PerfexCRM</span></li>
+              <li class="tool pop"><span class="tool__icon tool__icon--mono caption-3">As</span><span class="body-5">Asterisk</span></li>
               <li class="tool pop"><span class="tool__icon"><img src="assets/icons/n8n.svg" alt="" width="18" height="18" loading="lazy"></span><span class="body-5">n8n</span></li>
               <li class="tool pop"><span class="tool__icon"><img src="assets/icons/zapier.svg" alt="" width="18" height="18" loading="lazy"></span><span class="body-5">Zapier</span></li>
               <li class="tool pop"><span class="tool__icon"><img src="assets/icons/mautic.svg" alt="" width="18" height="18" loading="lazy"></span><span class="body-5">Mautic</span></li>
@@ -411,14 +443,14 @@
             <span class="service__top"><span class="service__kind caption-4">Project</span><svg class="service__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
             <span class="service__title heading-5">Rebuild or move a CRM</span>
             <span class="service__text body-6">Custom modules, data cleanup and server moves for SuiteCRM, SugarCRM and PerfexCRM.</span>
-            <span class="service__proof caption-4">I've moved a live CRM to a new server without losing a single record.</span>
+            <span class="service__proof caption-4">VoxBridge, my SuiteCRM calling module, is one example.</span>
           </a>
           <a class="service reveal" style="--i:3" href="mailto:zainiphpdev@gmail.com?subject=Automation%20and%20integrations">
             <span class="fill" aria-hidden="true"></span>
             <span class="service__top"><span class="service__kind caption-4">Ongoing</span><svg class="service__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
             <span class="service__title heading-5">Automations and integrations</span>
             <span class="service__text body-6">n8n workflows, REST and SOAP APIs, webhooks and payment syncing, so data moves between your tools on its own.</span>
-            <span class="service__proof caption-4">I built a Stripe wallet that can't charge a customer twice.</span>
+            <span class="service__proof caption-4">My current n8n work is on the automation page.</span>
           </a>
         </div>
       </div>
@@ -437,8 +469,8 @@
             <p class="job__date caption-4 mono">Jun 2025 to now</p>
             <div>
               <h3 class="title-1">CRM Systems Developer <span class="muted">at Gunness &amp; Associates</span></h3>
-              <p class="body-6 muted">Remote role. I look after the company's SuiteCRM, connect its landing pages through webhooks and REST APIs, and build the n8n workflows that route new leads. I'm also leading the CRM's rebuild in Laravel 11.</p>
-              <ul class="tags caption-4"><li>SuiteCRM</li><li>Laravel 11</li><li>n8n</li><li>Webhooks</li></ul>
+              <p class="body-6 muted">Remote role. I look after the company's SuiteCRM and I'm leading its rebuild in Laravel 11 and Filament 3. I also build and run the n8n systems behind lead intake, cold outreach and AI email replies, plus an AI voice agent that calls new leads.</p>
+              <ul class="tags caption-4"><li>SuiteCRM</li><li>Laravel 11</li><li>n8n</li><li>OpenAI</li><li>Voice AI</li></ul>
             </div>
           </li>
           <li class="job reveal" style="--i:1">
@@ -485,17 +517,17 @@
             <li class="step reveal" style="--i:0">
               <span class="step__num mono caption-3">01</span>
               <h3 class="title-1">Understand what's there</h3>
-              <p class="body-6 muted">I read the current code, database and workflows before changing anything. It's why my migrations don't lose data.</p>
+              <p class="body-6 muted">I read the current code, database and workflows before I change anything.</p>
             </li>
             <li class="step reveal" style="--i:1">
               <span class="step__num mono caption-3">02</span>
               <h3 class="title-1">Build in small pieces</h3>
-              <p class="body-6 muted">You see working software early, so problems come up while they're still cheap to fix.</p>
+              <p class="body-6 muted">I ship in small pieces, so you can test each part as it lands.</p>
             </li>
             <li class="step reveal" style="--i:2">
               <span class="step__num mono caption-3">03</span>
               <h3 class="title-1">Hand it over properly</h3>
-              <p class="body-6 muted">You get access controls, written notes and automations your team can run without me.</p>
+              <p class="body-6 muted">I set up user roles and write notes so your team can run it without me.</p>
             </li>
           </ol>
         </div>
@@ -514,8 +546,8 @@
           <details class="faq__item"><summary class="title-2">Remote or onsite?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">I prefer remote. I'm based in Peshawar, Pakistan, and open to onsite for the right role.</div></details>
           <details class="faq__item"><summary class="title-2">Which CRMs have you worked on in production?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">SuiteCRM, SugarCRM and PerfexCRM. I've built custom modules, synced them with tools like ActiveCampaign and Cvent, and I'm rebuilding one in Laravel.</div></details>
           <details class="faq__item"><summary class="title-2">Can you move a live system without losing data?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">Yes. I moved the Gunness CRM, with 59k+ emails and 8k+ files, from shared hosting to a VPS without losing anything.</div></details>
-          <details class="faq__item"><summary class="title-2">Do you work with HubSpot, Zoho or Shopify?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">Yes. I work with any CRM or CMS. I've shipped on SuiteCRM, SugarCRM, PerfexCRM, WordPress and WooCommerce, and I learn a new platform's API and data model fast.</div></details>
-          <details class="faq__item"><summary class="title-2">Do you use AI in your work?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">Yes. I built a WhatsApp campaign bot on the OpenAI API, and I use Claude and ChatGPT every day for code review and research.</div></details>
+          <details class="faq__item"><summary class="title-2">Do you work with HubSpot, Zoho or Shopify?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">Not in production yet. I've shipped on SuiteCRM, SugarCRM, PerfexCRM, WordPress and WooCommerce, and I'd learn a new platform's API on the job.</div></details>
+          <details class="faq__item"><summary class="title-2">Do you use AI in your work?<span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__body body-3 muted">Yes. I've built a WhatsApp campaign bot, an AI voice agent that calls leads, and email agents that answer from a knowledge base. I also use Claude and ChatGPT daily for code review and research.</div></details>
         </div>
       </div>
     </section>
@@ -565,6 +597,6 @@
   </footer>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="main.js?v=20261126" defer></script>
+  <script src="main.js?v=20261203" defer></script>
 </body>
 </html>

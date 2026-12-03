@@ -411,6 +411,10 @@ a:hover > .roll > span + span, a:focus-visible > .roll > span + span { transform
 .tile--mikab { background: #D8CDB8; }
 .tile--tdco { background: #123B2D; }
 .tile--realtyx { background: #3A3160; }
+.tile--auto { background: #2A1A10; }
+.tile--vox { background: #0E3440; }
+.tile--rivet { background: #141414; }
+.work__item--full { grid-column: 1 / -1; }
 .mock {
   width: min(72%, 360px); aspect-ratio: 16 / 10;
   display: grid; gap: var(--s-75); align-content: start; padding: var(--s-100);
@@ -436,6 +440,21 @@ a:hover > .roll > span + span, a:focus-visible > .roll > span + span { transform
 .mock--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mock--cards i { aspect-ratio: 4 / 3; }
 .mock--cards i:nth-child(2) { background: #E4E0F2; }
+.mock--flow { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; gap: 14px; padding: 18px; }
+.mock--flow::before { content: ""; position: absolute; left: 16%; right: 16%; top: 50%; height: 2px; background: #E7C9B2; }
+.mock--flow i { position: relative; aspect-ratio: 1; border-radius: 10px; border: 1px solid #E2E0DA; background: #FFFFFF; }
+.mock--flow i:nth-child(2) { background: #F6D2C2; }
+.mock--flow i:nth-child(3) { background: #D7E7F7; }
+.mock--flow i:nth-child(4) { background: #D9FDD3; }
+.mock--call { grid-template-columns: 40px 1fr; align-items: center; }
+.mock--call i:nth-child(1) { width: 40px; height: 40px; border-radius: 50%; background: #CFE6EC; }
+.mock--call i:nth-child(2) { height: 14px; width: 70%; }
+.mock--call i:nth-child(3), .mock--call i:nth-child(4) { grid-column: 1 / -1; height: 16px; }
+.mock--call b { height: 26px; border-radius: 999px; background: #2F8F57; }
+.mock--call b:last-child { width: 60%; background: #E24C4B; }
+.mock--form i { height: 20px; border: 1px solid #E2E0DA; background: #FFFFFF; }
+.mock--form i:first-child { height: 10px; width: 35%; border: 0; background: #141414; }
+.mock--form b { height: 24px; width: 38%; background: #E30613; }
 .clients { margin-top: var(--s-500); max-width: 680px; }
 
 /* Tagline */
