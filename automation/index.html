@@ -256,6 +256,22 @@
   @media (min-width:900px){.wfcard--wide .wfcard__grid{display:grid;grid-template-columns:1.55fr 1fr}
     .wfcard--wide .wfcard__body{border-top:0;border-left:1px solid var(--line);align-content:center}}
   @media (max-width:640px){.wn__l{font-size:10px}}
+  /* system ledger: bigger multi-workflow systems, real counts */
+  .sysl{margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+  .sysr{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(26px,3.4vw,38px) 0;border-bottom:1px solid var(--line)}
+  @media (min-width:900px){.sysr{grid-template-columns:64px minmax(0,.95fr) minmax(0,1.35fr);gap:clamp(24px,3vw,44px)}}
+  .sysr__n{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:6px}
+  .sysr__h{display:grid;gap:12px;align-content:start}
+  .sysr__h h3{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  .sysr__meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .sysr__live{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:var(--rf);border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line));color:var(--text);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .sysr__live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2.4s infinite}
+  .sysr__b{display:grid;gap:16px;align-content:start}
+  .sysr__b p{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:68ch}
+  .sysr__eng{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+  .sysr__eng li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--text)}
+  .sysr__eng li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:1.5px;background:var(--accent)}
+  .sysl__note{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
   </style>
 </head>
 <body class="no-gsap">
@@ -450,6 +466,106 @@
         <h2 class="h2 rv" style="margin-top:14px">Real workflows, names stripped.</h2>
         <p class="sub rv">Rebuilt node for node from the live n8n canvases. Client data and credentials removed, the structure left exactly as it runs.</p>
         <div class="wfgrid" id="wfgrid"></div>
+      </div>
+    </section>
+
+    <!-- SYSTEM LEDGER (bigger multi workflow systems, counts from the live instance) -->
+    <section class="sec" id="ledger" style="padding-top:clamp(40px,6vw,70px)">
+      <div class="wrap">
+        <p class="ey rv">The bigger systems</p>
+        <h2 class="h2 rv" style="margin-top:14px">Systems, not single flows.</h2>
+        <p class="sub rv">Each row is several n8n workflows wired together. Counts come straight from the live instance, client names removed.</p>
+
+        <div class="sysl">
+          <article class="sysr rv">
+            <div class="sysr__n">01</div>
+            <div class="sysr__h">
+              <h3>Voice AI calling system</h3>
+              <div class="sysr__meta"><span>9 workflows · 75 nodes</span><span class="sysr__live"><i></i>1 live</span></div>
+              <div class="wfmeta"><span class="wfchip">CRM</span><span class="wfchip">Voice AI</span><span class="wfchip">OpenAI</span><span class="wfchip">Google Calendar</span><span class="wfchip">Email</span><span class="wfchip">Webhooks</span></div>
+            </div>
+            <div class="sysr__b">
+              <p>A dialer pulls queued leads from the CRM every minute and keeps two calls live. During the call the voice agent sends booking or enrollment links and schedules callbacks through tool webhooks. After the call an LLM labels the outcome and the lead is updated. Missed calls roll into a three email nurture, a calendar booking stops everything, and a daily report flags any lead that cannot be called.</p>
+              <ul class="sysr__eng">
+                <li>Pool of two live calls, stuck slots freed after 20 minutes</li>
+                <li>LLM locked to a fixed label set at temperature 0</li>
+                <li>Do not call phrases override the classifier and flag the lead</li>
+                <li>Unusable spoken email returns 422 so the agent asks again</li>
+                <li>Nurture rechecks the CRM before every email</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="sysr rv">
+            <div class="sysr__n">02</div>
+            <div class="sysr__h">
+              <h3>Reliability layer for the caller</h3>
+              <div class="sysr__meta"><span>3 workflows · 44 nodes</span><span class="sysr__live"><i></i>1 live</span></div>
+              <div class="wfmeta"><span class="wfchip">Postgres</span><span class="wfchip">CRM</span><span class="wfchip">Voice AI</span><span class="wfchip">OpenAI</span><span class="wfchip">Crypto</span></div>
+            </div>
+            <div class="sysr__b">
+              <p>Version two of the dialer, the result handler and the in call handoff, rebuilt so retries and duplicate events can never dial a lead twice or send the same email twice.</p>
+              <ul class="sysr__eng">
+                <li>Atomic Postgres reservation, one active call request per lead</li>
+                <li>HMAC SHA256 check on every result event, constant time compare</li>
+                <li>Inbound event dedup table, repeats skipped</li>
+                <li>Idempotency key per call, so the handoff email goes out once</li>
+                <li>Country allow list that defaults to no go</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="sysr rv">
+            <div class="sysr__n">03</div>
+            <div class="sysr__h">
+              <h3>Cold outreach engine</h3>
+              <div class="sysr__meta"><span>5 workflows</span><span class="sysr__live"><i></i>5 live</span></div>
+              <div class="wfmeta"><span class="wfchip">Apollo</span><span class="wfchip">CRM</span><span class="wfchip">Email</span><span class="wfchip">AI</span></div>
+            </div>
+            <div class="sysr__b">
+              <p>Every hour new leads come in from Apollo and are created or updated in the CRM with an email record. Replies are picked up by an AI handler. Two timed follow ups go out at 24 and 48 hours, and a reply watcher cancels them the moment someone answers.</p>
+              <ul class="sysr__eng">
+                <li>Hourly lead pull, written to the CRM with a record of every email</li>
+                <li>AI reply handler running on two triggers</li>
+                <li>Reply watcher suppresses follow ups once a lead replies</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="sysr rv">
+            <div class="sysr__n">04</div>
+            <div class="sysr__h">
+              <h3>Knowledge base reply agent</h3>
+              <div class="sysr__meta"><span>18 node agent</span><span class="sysr__live"><i></i>4 live variants</span></div>
+              <div class="wfmeta"><span class="wfchip">OpenAI</span><span class="wfchip">Embeddings</span><span class="wfchip">Vector store</span><span class="wfchip">Data tables</span><span class="wfchip">CRM</span><span class="wfchip">Email</span></div>
+            </div>
+            <div class="sysr__b">
+              <p>The team uploads PDFs and CSVs, which are embedded into a vector store. When a lead emails in, the agent reads their last five messages and the knowledge base, writes a reply inside strict rules, sends it and files both emails against the lead in the CRM. The same pattern runs on three more inboxes and a document chat assistant.</p>
+              <ul class="sysr__eng">
+                <li>Knowledge base lookup required before every answer</li>
+                <li>Guardrails: no legal advice, no guarantees, no timelines</li>
+                <li>Conversation history kept in an n8n data table</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="sysr rv">
+            <div class="sysr__n">05</div>
+            <div class="sysr__h">
+              <h3>Survey lead engine</h3>
+              <div class="sysr__meta"><span>4 workflows</span><span class="sysr__live"><i></i>4 live</span></div>
+              <div class="wfmeta"><span class="wfchip">Forms</span><span class="wfchip">CRM</span><span class="wfchip">Email</span></div>
+            </div>
+            <div class="sysr__b">
+              <p>Survey and ad form answers from two sources are turned into leads. A follow up sequence runs after that, and a reply watcher stops it as soon as the lead writes back.</p>
+              <ul class="sysr__eng">
+                <li>Two live intake sources feeding one pipeline</li>
+                <li>Timed follow ups that stop on reply</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="sysl__note rv">Node counts shown where the workflow could be read in full. Everything else is counted by workflow.</p>
       </div>
     </section>
 
